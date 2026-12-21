@@ -1,0 +1,56 @@
+# Blockdude for Mote
+
+A port of [Blockdude Embedded](https://github.com/joyrider3774/blockdude_embedded) to
+[Mote](https://github.com/austinio7116/mote), the native game engine and console OS for the
+TinyCircuits Thumby Color. This version builds for Mote only.
+
+Blockdude is a remake of the TI calculator game by Brandon Sterner and of the Blockman game
+by Soleau Software. Move the player to the exit door by picking up blocks and placing them so
+you can climb your way there.
+
+## Features
+- 21 levels from Blockman by Soleau Software and 4 levels by me, in 2 level packs
+- 5 skins to choose from
+- Sound can be switched on or off
+- Free view mode, to look around levels that are bigger than the screen
+- Progress per level pack, the options and the chosen skin are saved
+
+## Controls
+
+| Thumby Color | Action |
+| ------------ | ------ |
+| D-pad | Menus and level selector. In game: move left or right, up picks up or drops a block. In free view: pan around the level |
+| A | Confirm. In game: pick up or drop a block |
+| B | Back. In game: ask to quit to the level selector, or leave free view |
+| Left bumper | Ask to restart the level |
+| Right bumper | Enter or leave free view |
+| A + Left + Down | Show or hide the debug info |
+| MENU (hold 3 s) | Mote's engine menu: volume, brightness, return to the launcher |
+
+In the Mote emulator the d-pad is the arrow keys, A is `.` or `K`, B is `,` or `J`, the left
+bumper is Left Shift and the right bumper is Space.
+
+## Building
+
+Mote Studio: open this folder as a project and press Run, or Push & Launch for the device.
+
+The `mote` command line tool, from a Mote checkout:
+
+```
+mote run path/to/blockdude              # build for the PC and start the emulator
+mote build path/to/blockdude --device   # also build build/Blockdude.mote for the Thumby Color
+mote push path/to/blockdude --launch    # build and send it to a connected Thumby Color
+```
+
+`icon.png` is the launcher icon, `mote bake` turns it into `src/icon.h`.
+
+## How the port works
+- `src/game.c` is the Mote module. It calls the game's `Game_Setup` once and `Game_Loop` every
+  frame at the game's own 30 frames a second, and copies the finished frame to the display.
+- `src/PlatformMote.c` is everything the game needs from the device: a 128x128 screen buffer
+  and the drawing calls into it, the buttons, a square wave tone generator, the clock, a small
+  heap for the game's `malloc`, and saving through Mote's save slot.
+- The rest is the game itself, converted from C++ to C, since Mote builds game modules in C.
+
+## License
+See [LICENSE](LICENSE).

@@ -1,0 +1,1 @@
+Pick 4 same-coloured blocks as the corners of the biggest rectangle you can to clear it, against the clock. 2 timer modes, high scores.

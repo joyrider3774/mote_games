@@ -1,0 +1,1 @@
+Classic Sokoban: push every box onto its spot. 19 level packs with nearly 2000 levels, 25-move undo, 2 skins, saved progress.

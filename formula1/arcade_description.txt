@@ -1,0 +1,1 @@
+A Game & Watch style LCD racer: steer left and right to dodge the oncoming cars for as long as you can, with a saved high score.

@@ -1,0 +1,1 @@
+Find your way from the lower right to the exit through a freshly generated maze, 10x10 up to 30x30 rooms, a new one every game.

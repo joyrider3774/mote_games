@@ -1,0 +1,1 @@
+Peg solitaire: jump pegs over each other and remove as many as you can, on four difficulties, with saved high scores.

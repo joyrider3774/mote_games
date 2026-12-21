@@ -1,0 +1,103 @@
+# Builds every game of this repository into its Mote device module, <Name>.mote: the file that goes
+# into a Thumby Color's /mote/ folder, or is pushed with Mote Studio or `mote push`.
+#
+# It only runs when started by hand (Actions > Build > Run workflow). It builds all games, each one as
+# an artifact of its own and all of them together in mote-games. Given a release tag (v1.0.0), the
+# run also publishes them as a GitHub release under that tag, made on the commit that was built.
+#
+# Mote is pinned to the commit the games were ported and tested against, so a build later on is the
+# same build: its sdk/ headers are the ABI a module is compiled for (MOTE_ABI_VERSION 47 there). Move
+# MOTE_REF forward on purpose, after trying the games with that Mote.
+
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release tag to publish the .mote files under, e.g. v1.0.0. Empty: build only"
+        required: false
+        default: ""
+
+env:
+  MOTE_REPO: austinio7116/mote
+  MOTE_REF: ef6d1b027a400205f475e0fe4e9a7e049d82a3bc
+
+jobs:
+  # every folder with a src/game.c is a game, so a new one is built without touching this file
+  games:
+    runs-on: ubuntu-24.04
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          list=$(for f in */src/game.c; do dirname "$(dirname "$f")"; done | jq -R . | jq -cs .)
+          echo "games: $list"
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: games
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        game: ${{ fromJson(needs.games.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out Mote
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.MOTE_REPO }}
+          ref: ${{ env.MOTE_REF }}
+          path: mote
+
+      # Ubuntu 24.04's arm-none-eabi-gcc (13.2.rel1), the compiler the games were tested with.
+      # gcc for the host module tools/mote builds next to the device one
+      - name: Install the toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc gcc-arm-none-eabi libnewlib-arm-none-eabi python3
+          arm-none-eabi-gcc --version | head -n 1
+
+      - name: Build ${{ matrix.game }}
+        run: bash tools/build.sh mote dist ${{ matrix.game }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.game }}
+          path: dist/*.mote
+          if-no-files-found: error
+
+  collect:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - run: ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mote-games
+          path: dist/*.mote
+          if-no-files-found: error
+
+      - name: Publish the release
+        if: inputs.release != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ inputs.release }}
+        run: |
+          gh release create "$RELEASE" dist/*.mote \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$RELEASE" \
+            --notes "Mote modules for the Thumby Color, built against Mote ${MOTE_REF:0:7}. Copy a .mote into the /mote/ folder of a Thumby Color running ThumbyOne, or push it with Mote Studio."

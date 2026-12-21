@@ -1,0 +1,63 @@
+# Blips for Mote
+
+A port of [Blips Embedded](https://github.com/joyrider3774/blips_embedded) to
+[Mote](https://github.com/austinio7116/mote), the native game engine and console OS for the
+TinyCircuits Thumby Color. This version builds for Mote only.
+
+Blips is a remake of the DOS game Bips by Bryant Brownell, a sokoban style puzzle game with
+exploding dynamite and coins to collect.
+
+## Features
+- The level packs from the original Bips games (Bips, Bips Gold, Bips Platinum and Bips Gold 2
+  Players), all built in
+- Adapted graphics over the original gp2x game
+- 2 skins to choose from (default and black & white)
+- Sound can be switched on or off
+- Free view mode, to look around levels that are bigger than the screen
+- Progress per level pack, the options and the chosen skin are saved
+
+## Playing the game
+The aim of the game is to collect all the dollar coins in a level. You make pathways to them by
+pushing boxes around, or by blowing them up by pushing them into the dynamite.
+
+## Controls
+
+| Thumby Color | Action |
+| ------------ | ------ |
+| D-pad | Menus, options, level packs and the level selector. In game: move the player. In free view: pan around the level |
+| A | Confirm in menus, the level selector and questions. In 2 player levels: switch between the players |
+| B | Back in the options and the level selector. In game: ask to quit to the level selector, or leave free view |
+| Left bumper | Ask to restart the level |
+| Right bumper | Enter or leave free view |
+| A + Left + Down | Show or hide the debug info |
+| MENU (hold 3 s) | Mote's engine menu: volume, brightness, return to the launcher |
+
+In the Mote emulator the d-pad is the arrow keys, A is `.` or `K`, B is `,` or `J`, the left
+bumper is Left Shift and the right bumper is Space.
+
+## Building
+
+Mote Studio: open this folder as a project and press Run, or Push & Launch for the device.
+
+The `mote` command line tool, from a Mote checkout:
+
+```
+mote run path/to/blips              # build for the PC and start the emulator
+mote build path/to/blips --device   # also build build/Blips.mote for the Thumby Color
+mote push path/to/blips --launch    # build and send it to a connected Thumby Color
+```
+
+`icon.png` is the launcher icon, `mote bake` turns it into `src/icon.h`.
+
+## How the port works
+- `src/game.c` is the Mote module. It calls the game's `Game_Setup` once and `Game_Loop` every
+  frame at the game's own 30 frames a second, and copies the finished frame to the display.
+- `src/PlatformMote.c` is everything the game needs from the device: a 128x128 screen buffer
+  and the drawing calls into it, the buttons, a square wave tone generator, the clock, a small
+  heap for the game's `malloc`, and saving through Mote's save slot.
+- The rest is the game itself, converted from C++ to C, since Mote builds game modules in C.
+  Mote needs its module to be `src/game.c`, and Windows does not tell `game.c` from the game's
+  own `Game.cpp`, so that one became `src/Gameplay.c`.
+
+## License
+See [LICENSE](LICENSE).
