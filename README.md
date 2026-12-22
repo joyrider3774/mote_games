@@ -1,4 +1,4 @@
-# Mote games
+# Mote games for Thumby Color
 
 Ports of my embedded game series to [Mote](https://github.com/austinio7116/mote), the native
 game engine and console OS for the TinyCircuits Thumby Color. Each folder is one Mote game
