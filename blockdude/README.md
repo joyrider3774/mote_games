@@ -56,5 +56,17 @@ them into the headers in `src/`. See [tools/README.md](tools/README.md).
   heap for the game's `malloc`, and saving through Mote's save slot.
 - The rest is the game itself, converted from C++ to C, since Mote builds game modules in C.
 
+## Credits
+The Blockdude game idea was created by Soleau Software for the dos blockman game and Brandon Sterner for the Ti Calculator based game. I don't know who invented the idea first.
+
+The Game uses 21 levels from the Soleau Software blockman dos game. At The time i had created the gp2x version i had gotten approval to use these levels
+
+The game has 5 skins using tilesets created by different people / games
+- Default Skin: Based on a Remake of the flatskin made for the gp2x version by Fusion Power
+- Tech Skin: Based on a skin made for the gp2x version by fusion power
+- Ti Skin: Based on the assets from the Ti calculator game by brandon Sterner 
+- Kenney skin: Based on the 1 bit platformer pack https://kenney-assets.itch.io/1-bit-platformer-pack - https://www.kenney.nl
+- Flat Skin: Based on the flash game created by Klas Kroon and Kris Katiesen, i had gotten permission at the time of creating the gp2x version to use these assets
+
 ## License
 See [LICENSE](LICENSE).

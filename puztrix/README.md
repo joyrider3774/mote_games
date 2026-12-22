@@ -68,5 +68,12 @@ them.
 - The screen buffer is kept from one frame to the next, so the game only paints the parts of
   the screen that changed (`PLATFORM_KEEPS_FRAME`), the way it does on the Game Boy Advance.
 
+## Credits
+Puztrix is a remake of the Gravnic game from inside the NES game Puzznic
+
+The 80 levels are the original levels of Gravnic in Puzznic for the NES
+
+The graphics are made by me, Willems Davy aka joyrider3774, using gimp
+
 ## License
 See [LICENSE](LICENSE).

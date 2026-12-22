@@ -68,5 +68,12 @@ them.
 - The game draws into a screen buffer that is kept from frame to frame, so the band renderer
   (`src/bandrender.c`) the original uses on devices without a buffer is not built in.
 
+## Credits
+Puzzle Land is a remake of Daedalian Opus for the Game Boy by Vic Tokai Inc., 1990
+
+Yann R. Fernandez aka Ryf made the main character, the fairy, the shadow and the clouds
+
+The rest of the graphics are made by me, Willems Davy aka joyrider3774, using gimp
+
 ## License
 See [LICENSE](LICENSE).

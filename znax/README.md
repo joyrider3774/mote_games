@@ -59,8 +59,7 @@ mote push path/to/znax --launch    # build and send it to a connected Thumby Col
 - The rest is the game itself, converted from C++ to C, since Mote builds game modules in C.
 
 ## Credits
-Game remake created by Willems Davy, original game by Nick Kouvaris. All graphics were made by
-Willems Davy, initially for the gp2x version.
+Game Remake Created by Willems Davy, Original game by Nick Kouvaris. The original flash game is still available on [wayback machine](https://web.archive.org/web/20090220141735/http://lightforce.freestuff.gr/znax.php)
 
 ## Regenerating the art
 The headers in `src/images/default` are generated from the PNGs in `assets/.original/skins` by

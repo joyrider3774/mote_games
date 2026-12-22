@@ -80,5 +80,10 @@ them.
   that is kept from frame to frame, so the band renderer (`src/bandrender.c`) the original uses
   on devices without a buffer is not built in.
 
+## Credits
+The Game Concept is based on net and netslide games from the [simon tatham's puzzle collections](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/)
+The viaduct skin is based on the "FP_Aquaeduct" skin from the gp2x colored version created by Fusion Power
+The sonic skin is based on the "FP_Brixx" skin from the gp2x colored version, which was a small tribute to Sonic 2 "Emerald Hill" Stage and also created by Fusion Power
+
 ## License
 See [LICENSE](LICENSE).

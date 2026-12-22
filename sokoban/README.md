@@ -68,5 +68,8 @@ them into the headers in `src/`. See [tools/README.md](tools/README.md).
   in the module's flash.
 - The rest is the game itself, converted from C++ to C, since Mote builds game modules in C.
 
+## Credits
+Game is an adaptation from the gp2x version i (willems davy, aka joyrider3774) initially made many years ago
+
 ## License
 See [LICENSE](LICENSE).

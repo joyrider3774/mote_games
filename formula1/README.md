@@ -58,5 +58,9 @@ mote push path/to/formula1 --launch    # build and send it to a connected Thumby
 The headers in `src/images/default` are generated from the PNGs in `assets/.original/skins` by
 `python tools/convert_skins.py` (Python 3 + Pillow); see [tools/README.md](tools/README.md).
 
+## Credits
+- Graphics are made by me willems davy aka joyrider3774 using gimp
+- Thanks to Roman for sending me an [espboy](https://www.espboy.com/)
+
 ## License
 See [LICENSE](LICENSE).

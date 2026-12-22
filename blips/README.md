@@ -63,5 +63,8 @@ them into the headers in `src/`. See [tools/README.md](tools/README.md).
   Mote needs its module to be `src/game.c`, and Windows does not tell `game.c` from the game's
   own `Game.cpp`, so that one became `src/Gameplay.c`.
 
+## Credits
+Game is a remake of dos bips game made by Bryant Brownell and based on the gp2x version i initially made
+
 ## License
 See [LICENSE](LICENSE).

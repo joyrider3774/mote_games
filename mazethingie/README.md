@@ -55,5 +55,8 @@ mote push path/to/mazethingie --launch    # build and send it to a connected Thu
   heap for the game's `malloc`, and saving through Mote's save slot.
 - The rest is the game itself, converted from C++ to C, since Mote builds game modules in C.
 
+## Credits
+Mazethingie was created by Willems Davy.
+
 ## License
 See [LICENSE](LICENSE).
