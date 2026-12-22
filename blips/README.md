@@ -8,8 +8,8 @@ Blips is a remake of the DOS game Bips by Bryant Brownell, a sokoban style puzzl
 exploding dynamite and coins to collect.
 
 ## Features
-- The level packs from the original Bips games (Bips, Bips Gold, Bips Platinum and Bips Gold 2
-  Players), all built in
+- 4 level packs from the original Bips games with 69 levels (Bips, Bips Gold, Bips Platinum and
+  Bips Gold 2 Players), all built in
 - Adapted graphics over the original gp2x game
 - 2 skins to choose from (default and black & white)
 - Sound can be switched on or off
@@ -65,6 +65,20 @@ them into the headers in `src/`. See [tools/README.md](tools/README.md).
 
 ## Credits
 Game is a remake of dos bips game made by Bryant Brownell and based on the gp2x version i initially made
+
+### Level authors
+- Bryant Brownell
+- Landon Brownell
+- Caryn Brownell
+- The PocoMan Team
+
+### Graphics
+- dollar coin - [kenney game assets all in 1](https://kenney.itch.io/kenney-game-assets) - [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- wall: [1001.com](https://opengameart.org/content/sokoban-pack) - [Attribution-ShareAlike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/)
+- floor: [Kenney Sokoban tiles](https://opengameart.org/content/sokoban-100-tiles) - [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- player: [Kenney Sokoban tiles](https://opengameart.org/content/sokoban-100-tiles) - [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- box: [SpriteAttack boxes and crates](https://opengameart.org/content/boxes-and-crates-svg-and-pngs) - [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- dynamite: [GUI Icons by Rexard](https://www.gamedevmarket.net/asset/gui-icons-8656) - I Payed for this asset do not reuse !
 
 ## License
 See [LICENSE](LICENSE).

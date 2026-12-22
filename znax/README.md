@@ -61,6 +61,9 @@ mote push path/to/znax --launch    # build and send it to a connected Thumby Col
 ## Credits
 Game Remake Created by Willems Davy, Original game by Nick Kouvaris. The original flash game is still available on [wayback machine](https://web.archive.org/web/20090220141735/http://lightforce.freestuff.gr/znax.php)
 
+### Graphics
+All Graphics were made by Willems Davy initially for the gp2x version in jasc paint shop pro 7. The graphics have been adapted for the espboy handheld resolution using gimp.
+
 ## Regenerating the art
 The headers in `src/images/default` are generated from the PNGs in `assets/.original/skins` by
 `python tools/convert_skins.py` (Python 3 + Pillow); see [tools/README.md](tools/README.md).

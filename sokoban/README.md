@@ -23,6 +23,15 @@ play the "SokWhole" level pack first since its levels are not so hard to solve. 
 is loaded the level selector shows up, where you pick the level you wish to play if it has been
 unlocked yet. Solving the last unlocked level unlocks the next one.
 
+### Adding level packs
+Level packs are built into the game. To add one, put its `.sok` file in
+`assets/.original/levelpacks`, run `python tools/convert_levelpacks.py` and build the game again.
+The tool writes the pack into `src/Levelpacks.h` and also updates the pack table in
+`src/CLevelPackFile.c` and the pack list and `MaxLevelPacks` in `src/Defines.h`, so nothing has to
+be edited by hand. The saved progress takes 4 bytes per pack: the 128 bytes the game saves hold up
+to 28 packs, and the build stops with an error if the packs no longer fit (raise
+`PLATFORM_STORAGE_SIZE` in `src/Platform.h` then).
+
 ## Controls
 
 | Thumby Color | Action |
@@ -70,6 +79,98 @@ them into the headers in `src/`. See [tools/README.md](tools/README.md).
 
 ## Credits
 Game is an adaptation from the gp2x version i (willems davy, aka joyrider3774) initially made many years ago
+
+### Graphics
+- wall (adapted): [1001.com](https://opengameart.org/content/sokoban-pack) - [Attribution-ShareAlike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/)
+- floor (adapted): [Kenney Sokoban tiles](https://opengameart.org/content/sokoban-100-tiles) - [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- player (adapted): [Kenney Sokoban tiles](https://opengameart.org/content/sokoban-100-tiles) - [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- box (adapted): [SpriteAttack boxes and crates](https://opengameart.org/content/boxes-and-crates-svg-and-pngs) - [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+
+### Level (pack) Authors
+The Game uses Levels created by different Authors almost all levelpacks are loaded through level set sok files. 
+
+I used the sok files available for download on http://sokobano.de/en/levels.php as they contained the Authors as well as the title of the levels and comments in the files.
+I implemented a parser for these levels so they can now be used with the game.
+
+Back when i initially created the game for the gp2x i had my own format and this is still used when people create their own levels (inside the game). One such level pack that
+is still available like this is the "pimpernel" level pack.
+
+Below you can find all authors and details for the different .sok files that is supplied with this game.
+
+#### 696.sok
+- Author: Dries de Clercq
+
+#### Minicosmos.sok
+- Author: Aymeric du Peloux
+- Homepage:  https://aymericdupeloux.wixsite.com/sokoban
+
+#### Microcosmos.sok
+- Author: Aymeric du Peloux
+- Homepage:  https://aymericdupeloux.wixsite.com/sokoban
+
+#### Nabokosmos.sok
+- Author: Aymeric du Peloux
+- Homepage:  https://aymericdupeloux.wixsite.com/sokoban
+
+#### Picokosmos.sok
+- Author: Aymeric du Peloux
+- Homepage:  https://aymericdupeloux.wixsite.com/sokoban
+
+#### Cosmopoly.sok
+- Author: Aymeric du Peloux
+- Homepage:  https://aymericdupeloux.wixsite.com/sokoban
+
+#### Myriocosmos.sok
+- Author: Aymeric du Peloux
+- Homepage:  https://aymericdupeloux.wixsite.com/sokoban
+
+#### Cosmonotes.sok
+- Author: Aymeric du Peloux
+- Homepage:  https://aymericdupeloux.wixsite.com/sokoban
+
+#### GRIGoRusha 2001.sok
+- Author: Evgeniy Grigoriev (GRIGoRusha)
+- Homepage:  http://grigr.narod.ru/
+
+#### GRIGoRusha 2002.sok
+- Author: Evgeniy Grigoriev (GRIGoRusha)
+- Homepage:  http://grigr.narod.ru/
+
+#### GRIGoRusha Remodel Club.sok
+- Author: Evgeniy Grigoriev (GRIGoRusha)
+- Homepage:  http://grigr.narod.ru/
+
+#### GRIGoRusha Special.sok
+- Author: Evgeniy Grigoriev (GRIGoRusha)
+- Homepage:  http://grigr.narod.ru/
+
+#### GRIGoRusha Star.sok
+- Author: Evgeniy Grigoriev (GRIGoRusha)
+- Homepage:  http://grigr.narod.ru/
+
+#### GRIGoRusha Sun.sok
+- Author: Evgeniy Grigoriev (GRIGoRusha)
+- Homepage:  http://grigr.narod.ru/
+
+#### SokEvo.sok
+- Author: Lee J Haywood
+- Homepage:  https://ljhaywood.uk/games/sokoban/
+
+#### SokHard.sok
+- Author: Lee J Haywood
+- Homepage:  https://ljhaywood.uk/games/sokoban/
+
+#### SokWhole.sok
+- Author: Lee J Haywood
+- Homepage:  https://ljhaywood.uk/games/sokoban/
+
+#### LOMA.sok
+- Author: Lee J Haywood
+- Homepage:  https://ljhaywood.uk/games/sokoban/
+
+#### Erim Sever Collection.sok
+- Author: Erim Sever
+- Homepage: https://web.archive.org/web/20191029215423/http://www.erimsever.com/e_sokoban.htm
 
 ## License
 See [LICENSE](LICENSE).

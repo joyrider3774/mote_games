@@ -15,6 +15,17 @@ you can climb your way there.
 - Free view mode, to look around levels that are bigger than the screen
 - Progress per level pack, the options and the chosen skin are saved
 
+## Playing the game
+The aim of the game, in any level, is to move the player to the exit door. You need to make a
+path to the door by picking up blocks and placing them on strategic spots so you can reach it.
+The player automatically climbs onto a block or ground one step higher if you keep moving left or
+right in front of it.
+
+If the level is bigger than the screen can show, press the right bumper to enter free view and pan
+around the level with the d-pad. Press B or the right bumper again to go back to the player.
+
+After you solve a level, the next level of that level pack is unlocked.
+
 ## Controls
 
 | Thumby Color | Action |
