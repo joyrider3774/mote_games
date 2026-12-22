@@ -2,7 +2,7 @@
 """Convert the level packs in assets/.original/levelpacks to src/Levelpacks.h, the level pack
 block of src/Defines.h and the pack table block of src/CLevelPackFile.c.
 
-Every <name>.bip becomes one array, levelpack_<name>, holding the file byte for byte.
+Every <name>.sok becomes one array, levelpack_<name>, holding the file byte for byte.
 The arrays carry no terminator: CLevelPackFile_parseText is handed sizeof() of the
 array, which is what stops one pack running into the next where the linker packs
 them back to back in flash.
