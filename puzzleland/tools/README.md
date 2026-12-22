@@ -40,3 +40,11 @@ python tools/convert_levels.py --verify  # with src/, nothing is written
 
 Do not use `mote bake` for these: it only bakes images directly under `assets/` (and `icon.png`),
 and skips `assets/.original/` on purpose.
+
+## The player's guide
+`python tools/gen_guide.py` writes `docs/puzzleland-guide.html` at the root of the repository, the guide
+Mote's gallery links to. Its text is in the script (from this game's README); the Credits section is
+read from `README.md`. The icon and screenshots (`docs/img/gallery/puzzleland-icon.png`, `puzzleland-1.png`,
+`puzzleland-2.png`) are embedded in the page, so the HTML file is all there is to publish. It finds the
+repository root by itself, both in the mote_games repository and inside the Mote repository's
+`games/` folder.

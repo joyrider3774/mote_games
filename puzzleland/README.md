@@ -55,6 +55,10 @@ The image and level headers in `src/` are generated from `assets/.original/` by 
 in `tools/`. See [tools/README.md](tools/README.md) for which script makes which file and how to run
 them.
 
+## Player's guide
+`python tools/gen_guide.py` writes the guide for Mote's gallery, `docs/puzzleland-guide.html`, see
+[tools/README.md](tools/README.md).
+
 ## How the port works
 - `src/game.c` is the Mote module. It calls the game's `Game_Setup` once and `Game_Loop` every
   frame at the game's own 30 frames a second, and copies the finished frame to the display.

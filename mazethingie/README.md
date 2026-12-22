@@ -45,6 +45,10 @@ mote push path/to/mazethingie --launch    # build and send it to a connected Thu
 
 `icon.png` is the launcher icon, `mote bake` turns it into `src/icon.h`.
 
+## Player's guide
+`python tools/gen_guide.py` writes the guide for Mote's gallery, `docs/mazethingie-guide.html`, see
+[tools/README.md](tools/README.md).
+
 ## How the port works
 - `src/game.c` is the Mote module. It calls the game's `Game_Setup` once and `Game_Loop` every
   frame at the game's own 30 frames a second, and copies the finished frame to the display.

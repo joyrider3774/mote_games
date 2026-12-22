@@ -9,8 +9,8 @@ project and builds for Mote only.
 Each game below is a folder of this repository. The screenshots show the title screen and the
 game itself, at twice the Thumby Color's 128x128. The pictures are kept in `docs/img/gallery/` with
 the names and sizes Mote's gallery uses (`<id>-1.png`, `<id>-2.png` at 128x128 and a 120x120
-`<id>-icon.png`), next to a player's guide per game, `docs/<id>-guide.html` (written by
-`tools/make_guides.py`), so both can be copied into the Mote repository's `docs/` as they are when a
+`<id>-icon.png`), next to a player's guide per game, `docs/<id>-guide.html` (written by the game's own
+`tools/gen_guide.py`, with the pictures embedded so the page stands alone), so both can be copied into the Mote repository's `docs/` as they are when a
 game is submitted.
 
 ### Blips

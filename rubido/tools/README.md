@@ -37,3 +37,11 @@ python tools/convert_skins.py --verify   # convert into a temporary folder and c
    RGB565 0x005F is the transparent colour of the menu words.
 2. Run `python tools/convert_skins.py` (`--verify` first shows which headers would change).
 3. Rebuild the game (`mote build . --device`, or Run in Mote Studio).
+
+## The player's guide
+`python tools/gen_guide.py` writes `docs/rubido-guide.html` at the root of the repository, the guide
+Mote's gallery links to. Its text is in the script (from this game's README); the Credits section is
+read from `README.md`. The icon and screenshots (`docs/img/gallery/rubido-icon.png`, `rubido-1.png`,
+`rubido-2.png`) are embedded in the page, so the HTML file is all there is to publish. It finds the
+repository root by itself, both in the mote_games repository and inside the Mote repository's
+`games/` folder.

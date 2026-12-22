@@ -53,6 +53,10 @@ mote push path/to/blips --launch    # build and send it to a connected Thumby Co
 The skin images and level packs are kept in `assets/.original/`; the Python tools in `tools/` turn
 them into the headers in `src/`. See [tools/README.md](tools/README.md).
 
+## Player's guide
+`python tools/gen_guide.py` writes the guide for Mote's gallery, `docs/blips-guide.html`, see
+[tools/README.md](tools/README.md).
+
 ## How the port works
 - `src/game.c` is the Mote module. It calls the game's `Game_Setup` once and `Game_Loop` every
   frame at the game's own 30 frames a second, and copies the finished frame to the display.
