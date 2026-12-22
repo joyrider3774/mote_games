@@ -7,13 +7,16 @@ project and builds for Mote only.
 ## Games
 
 Each game below is a folder of this repository. The screenshots show the title screen and the
-game itself, at twice the Thumby Color's 128x128.
+game itself, at twice the Thumby Color's 128x128. The pictures are kept in `docs/img/gallery/` with
+the names and sizes Mote's gallery uses (`<id>-1.png`, `<id>-2.png` at 128x128 and a 120x120
+`<id>-icon.png`), so they can be copied into the Mote repository as they are when a game is
+submitted.
 
 ### Blips
 
 Sokoban with dynamite: push boxes and blow them up to reach every coin. 69 levels from the Bips games, 2 skins, saved progress.
 
-<img src="screenshots/blips_title.png" alt="Blips title screen" width="256"> <img src="screenshots/blips_ingame.png" alt="Blips in game" width="256">
+<img src="docs/img/gallery/blips-1.png" alt="Blips title screen" width="256"> <img src="docs/img/gallery/blips-2.png" alt="Blips in game" width="256">
 
 Folder: [blips](blips) · README: [blips/README.md](blips/README.md) · Original: [blips_embedded](https://github.com/joyrider3774/blips_embedded)
 
@@ -21,7 +24,7 @@ Folder: [blips](blips) · README: [blips/README.md](blips/README.md) · Original
 
 Pick up blocks and stack them to climb your way to the exit door. 25 levels in 2 packs, 5 skins, free view, saved progress.
 
-<img src="screenshots/blockdude_title.png" alt="Blockdude title screen" width="256"> <img src="screenshots/blockdude_ingame.png" alt="Blockdude in game" width="256">
+<img src="docs/img/gallery/blockdude-1.png" alt="Blockdude title screen" width="256"> <img src="docs/img/gallery/blockdude-2.png" alt="Blockdude in game" width="256">
 
 Folder: [blockdude](blockdude) · README: [blockdude/README.md](blockdude/README.md) · Original: [blockdude_embedded](https://github.com/joyrider3774/blockdude_embedded)
 
@@ -29,7 +32,7 @@ Folder: [blockdude](blockdude) · README: [blockdude/README.md](blockdude/README
 
 A Game & Watch style LCD racer: steer left and right to dodge the oncoming cars for as long as you can, with a saved high score.
 
-<img src="screenshots/formula1_title.png" alt="Formula1 title screen" width="256"> <img src="screenshots/formula1_ingame.png" alt="Formula1 in game" width="256">
+<img src="docs/img/gallery/formula1-1.png" alt="Formula1 title screen" width="256"> <img src="docs/img/gallery/formula1-2.png" alt="Formula1 in game" width="256">
 
 Folder: [formula1](formula1) · README: [formula1/README.md](formula1/README.md) · Original: [formula1_embedded](https://github.com/joyrider3774/formula1_embedded)
 
@@ -37,7 +40,7 @@ Folder: [formula1](formula1) · README: [formula1/README.md](formula1/README.md)
 
 Find your way from the lower right to the exit through a freshly generated maze, 10x10 up to 30x30 rooms, a new one every game.
 
-<img src="screenshots/mazethingie_title.png" alt="Mazethingie title screen" width="256"> <img src="screenshots/mazethingie_ingame.png" alt="Mazethingie in game" width="256">
+<img src="docs/img/gallery/mazethingie-1.png" alt="Mazethingie title screen" width="256"> <img src="docs/img/gallery/mazethingie-2.png" alt="Mazethingie in game" width="256">
 
 Folder: [mazethingie](mazethingie) · README: [mazethingie/README.md](mazethingie/README.md) · Original: [mazethingie_embedded](https://github.com/joyrider3774/mazethingie_embedded)
 
@@ -45,7 +48,7 @@ Folder: [mazethingie](mazethingie) · README: [mazethingie/README.md](mazethingi
 
 A Gravnic remake: tilt the board to slide every block at once and match the same kinds to clear them. 80 levels, high scores.
 
-<img src="screenshots/puztrix_title.png" alt="Puztrix title screen" width="256"> <img src="screenshots/puztrix_ingame.png" alt="Puztrix in game" width="256">
+<img src="docs/img/gallery/puztrix-1.png" alt="Puztrix title screen" width="256"> <img src="docs/img/gallery/puztrix-2.png" alt="Puztrix in game" width="256">
 
 Folder: [puztrix](puztrix) · README: [puztrix/README.md](puztrix/README.md) · Original: [puztrix_embedded](https://github.com/joyrider3774/puztrix_embedded)
 
@@ -53,7 +56,7 @@ Folder: [puztrix](puztrix) · README: [puztrix/README.md](puztrix/README.md) · 
 
 A remake of Game Boy puzzler Daedalian Opus: move, rotate and flip the pieces to fill each shape. 36 rooms with passwords.
 
-<img src="screenshots/puzzleland_title.png" alt="Puzzle Land title screen" width="256"> <img src="screenshots/puzzleland_ingame.png" alt="Puzzle Land in game" width="256">
+<img src="docs/img/gallery/puzzleland-1.png" alt="Puzzle Land title screen" width="256"> <img src="docs/img/gallery/puzzleland-2.png" alt="Puzzle Land in game" width="256">
 
 Folder: [puzzleland](puzzleland) · README: [puzzleland/README.md](puzzleland/README.md) · Original: [puzzleland_embedded](https://github.com/joyrider3774/puzzleland_embedded)
 
@@ -61,7 +64,7 @@ Folder: [puzzleland](puzzleland) · README: [puzzleland/README.md](puzzleland/RE
 
 Peg solitaire: jump pegs over each other and remove as many as you can, on four difficulties, with saved high scores.
 
-<img src="screenshots/rubido_title.png" alt="Rubido title screen" width="256"> <img src="screenshots/rubido_ingame.png" alt="Rubido in game" width="256">
+<img src="docs/img/gallery/rubido-1.png" alt="Rubido title screen" width="256"> <img src="docs/img/gallery/rubido-2.png" alt="Rubido in game" width="256">
 
 Folder: [rubido](rubido) · README: [rubido/README.md](rubido/README.md) · Original: [rubido_embedded](https://github.com/joyrider3774/rubido_embedded)
 
@@ -69,7 +72,7 @@ Folder: [rubido](rubido) · README: [rubido/README.md](rubido/README.md) · Orig
 
 Classic Sokoban: push every box onto its spot. 19 level packs with nearly 2000 levels, 25-move undo, 2 skins, saved progress.
 
-<img src="screenshots/sokoban_title.png" alt="Sokoban title screen" width="256"> <img src="screenshots/sokoban_ingame.png" alt="Sokoban in game" width="256">
+<img src="docs/img/gallery/sokoban-1.png" alt="Sokoban title screen" width="256"> <img src="docs/img/gallery/sokoban-2.png" alt="Sokoban in game" width="256">
 
 Folder: [sokoban](sokoban) · README: [sokoban/README.md](sokoban/README.md) · Original: [sokoban_embedded](https://github.com/joyrider3774/sokoban_embedded)
 
@@ -77,7 +80,7 @@ Folder: [sokoban](sokoban) · README: [sokoban/README.md](sokoban/README.md) · 
 
 Connect the pipes so the water flows: rotate, slide or both. 375 levels over 3 modes and 5 difficulties, endless random levels, 4 skins.
 
-<img src="screenshots/waternet_title.png" alt="Waternet title screen" width="256"> <img src="screenshots/waternet_ingame.png" alt="Waternet in game" width="256">
+<img src="docs/img/gallery/waternet-1.png" alt="Waternet title screen" width="256"> <img src="docs/img/gallery/waternet-2.png" alt="Waternet in game" width="256">
 
 Folder: [waternet](waternet) · README: [waternet/README.md](waternet/README.md) · Original: [waternet_embedded](https://github.com/joyrider3774/waternet_embedded)
 
@@ -85,7 +88,7 @@ Folder: [waternet](waternet) · README: [waternet/README.md](waternet/README.md)
 
 Pick 4 same-coloured blocks as the corners of the biggest rectangle you can to clear it, against the clock. 2 timer modes, high scores.
 
-<img src="screenshots/znax_title.png" alt="Znax title screen" width="256"> <img src="screenshots/znax_ingame.png" alt="Znax in game" width="256">
+<img src="docs/img/gallery/znax-1.png" alt="Znax title screen" width="256"> <img src="docs/img/gallery/znax-2.png" alt="Znax in game" width="256">
 
 Folder: [znax](znax) · README: [znax/README.md](znax/README.md) · Original: [znax_embedded](https://github.com/joyrider3774/znax_embedded)
 
