@@ -47,6 +47,10 @@ mote push path/to/rubido --launch    # build and send it to a connected Thumby C
 
 `icon.png` is the launcher icon, `mote bake` turns it into `src/icon.h`.
 
+## Gameplay video
+[video/rubido.mp4](video/rubido.mp4) shows the first 12 jumps of a game on Very Easy, with sound, recorded in Mote
+Studio's emulator and cropped to the Thumby Color's screen (512x512, twice its 128x128).
+
 ## Player's guide
 `python tools/gen_guide.py` writes the guide for Mote's gallery, `docs/rubido-guide.html`, see
 [tools/README.md](tools/README.md).

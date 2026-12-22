@@ -53,6 +53,10 @@ mote push path/to/blips --launch    # build and send it to a connected Thumby Co
 The skin images and level packs are kept in `assets/.original/`; the Python tools in `tools/` turn
 them into the headers in `src/`. See [tools/README.md](tools/README.md).
 
+## Gameplay video
+[video/blips.mp4](video/blips.mp4) shows level 1 of the first pack being solved, with sound, recorded in Mote
+Studio's emulator and cropped to the Thumby Color's screen (512x512, twice its 128x128).
+
 ## Player's guide
 `python tools/gen_guide.py` writes the guide for Mote's gallery, `docs/blips-guide.html`, see
 [tools/README.md](tools/README.md).

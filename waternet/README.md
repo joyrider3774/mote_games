@@ -66,6 +66,10 @@ The image headers in `src/images/` are generated from `assets/.original/` by the
 `tools/`. See [tools/README.md](tools/README.md) for which script makes which file and how to run
 them.
 
+## Gameplay video
+[video/waternet.mp4](video/waternet.mp4) shows level 1 of Rotate on Very Easy being solved, with sound, recorded in Mote
+Studio's emulator and cropped to the Thumby Color's screen (512x512, twice its 128x128).
+
 ## Player's guide
 `python tools/gen_guide.py` writes the guide for Mote's gallery, `docs/waternet-guide.html`, see
 [tools/README.md](tools/README.md).

@@ -42,6 +42,10 @@ mote push path/to/formula1 --launch    # build and send it to a connected Thumby
 
 `icon.png` is the launcher icon, `mote bake` turns it into `src/icon.h`.
 
+## Gameplay video
+[video/formula1.mp4](video/formula1.mp4) shows a while of driving, with sound, recorded in Mote
+Studio's emulator and cropped to the Thumby Color's screen (512x512, twice its 128x128).
+
 ## Player's guide
 `python tools/gen_guide.py` writes the guide for Mote's gallery, `docs/formula1-guide.html`, see
 [tools/README.md](tools/README.md).

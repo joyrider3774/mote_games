@@ -46,6 +46,10 @@ mote push path/to/znax --launch    # build and send it to a connected Thumby Col
 
 `icon.png` is the launcher icon, `mote bake` turns it into `src/icon.h`.
 
+## Gameplay video
+[video/znax.mp4](video/znax.mp4) shows a few rectangles being made, with sound, recorded in Mote
+Studio's emulator and cropped to the Thumby Color's screen (512x512, twice its 128x128).
+
 ## Player's guide
 `python tools/gen_guide.py` writes the guide for Mote's gallery, `docs/znax-guide.html`, see
 [tools/README.md](tools/README.md).

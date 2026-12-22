@@ -52,6 +52,10 @@ The image and level headers in `src/` are generated from `assets/.original/` by 
 in `tools/`. See [tools/README.md](tools/README.md) for which script makes which file and how to run
 them.
 
+## Gameplay video
+[video/puztrix.mp4](video/puztrix.mp4) shows levels 1 to 3 being cleared, with sound, recorded in Mote
+Studio's emulator and cropped to the Thumby Color's screen (512x512, twice its 128x128).
+
 ## Player's guide
 `python tools/gen_guide.py` writes the guide for Mote's gallery, `docs/puztrix-guide.html`, see
 [tools/README.md](tools/README.md).
