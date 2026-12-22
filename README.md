@@ -19,7 +19,11 @@ Sokoban with dynamite: push boxes and blow them up to reach every coin. 69 level
 
 <img src="docs/img/gallery/blips-1.png" alt="Blips title screen" width="256"> <img src="docs/img/gallery/blips-2.png" alt="Blips in game" width="256">
 
-Folder: [blips](blips) · README: [blips/README.md](blips/README.md) · Guide: [docs/blips-guide.html](docs/blips-guide.html) · Video: [blips/video/blips.mp4](blips/video/blips.mp4) · Original: [blips_embedded](https://github.com/joyrider3774/blips_embedded)
+- Folder: [blips](blips)
+- README: [blips/README.md](blips/README.md)
+- Guide: [docs/blips-guide.html](docs/blips-guide.html)
+- Video: [blips/video/blips.mp4](blips/video/blips.mp4)
+- Original: [blips_embedded](https://github.com/joyrider3774/blips_embedded)
 
 ### Blockdude
 
@@ -27,7 +31,11 @@ Pick up blocks and stack them to climb your way to the exit door. 25 levels in 2
 
 <img src="docs/img/gallery/blockdude-1.png" alt="Blockdude title screen" width="256"> <img src="docs/img/gallery/blockdude-2.png" alt="Blockdude in game" width="256">
 
-Folder: [blockdude](blockdude) · README: [blockdude/README.md](blockdude/README.md) · Guide: [docs/blockdude-guide.html](docs/blockdude-guide.html) · Video: [blockdude/video/blockdude.mp4](blockdude/video/blockdude.mp4) · Original: [blockdude_embedded](https://github.com/joyrider3774/blockdude_embedded)
+- Folder: [blockdude](blockdude)
+- README: [blockdude/README.md](blockdude/README.md)
+- Guide: [docs/blockdude-guide.html](docs/blockdude-guide.html)
+- Video: [blockdude/video/blockdude.mp4](blockdude/video/blockdude.mp4)
+- Original: [blockdude_embedded](https://github.com/joyrider3774/blockdude_embedded)
 
 ### Formula1
 
@@ -35,7 +43,11 @@ A Game & Watch style LCD racer: steer left and right to dodge the oncoming cars 
 
 <img src="docs/img/gallery/formula1-1.png" alt="Formula1 title screen" width="256"> <img src="docs/img/gallery/formula1-2.png" alt="Formula1 in game" width="256">
 
-Folder: [formula1](formula1) · README: [formula1/README.md](formula1/README.md) · Guide: [docs/formula1-guide.html](docs/formula1-guide.html) · Video: [formula1/video/formula1.mp4](formula1/video/formula1.mp4) · Original: [formula1_embedded](https://github.com/joyrider3774/formula1_embedded)
+- Folder: [formula1](formula1)
+- README: [formula1/README.md](formula1/README.md)
+- Guide: [docs/formula1-guide.html](docs/formula1-guide.html)
+- Video: [formula1/video/formula1.mp4](formula1/video/formula1.mp4)
+- Original: [formula1_embedded](https://github.com/joyrider3774/formula1_embedded)
 
 ### Mazethingie
 
@@ -43,7 +55,11 @@ Find your way from the lower right to the exit through a freshly generated maze,
 
 <img src="docs/img/gallery/mazethingie-1.png" alt="Mazethingie title screen" width="256"> <img src="docs/img/gallery/mazethingie-2.png" alt="Mazethingie in game" width="256">
 
-Folder: [mazethingie](mazethingie) · README: [mazethingie/README.md](mazethingie/README.md) · Guide: [docs/mazethingie-guide.html](docs/mazethingie-guide.html) · Video: [mazethingie/video/mazethingie.mp4](mazethingie/video/mazethingie.mp4) · Original: [mazethingie_embedded](https://github.com/joyrider3774/mazethingie_embedded)
+- Folder: [mazethingie](mazethingie)
+- README: [mazethingie/README.md](mazethingie/README.md)
+- Guide: [docs/mazethingie-guide.html](docs/mazethingie-guide.html)
+- Video: [mazethingie/video/mazethingie.mp4](mazethingie/video/mazethingie.mp4)
+- Original: [mazethingie_embedded](https://github.com/joyrider3774/mazethingie_embedded)
 
 ### Puztrix
 
@@ -51,7 +67,11 @@ A Gravnic remake: tilt the board to slide every block at once and match the same
 
 <img src="docs/img/gallery/puztrix-1.png" alt="Puztrix title screen" width="256"> <img src="docs/img/gallery/puztrix-2.png" alt="Puztrix in game" width="256">
 
-Folder: [puztrix](puztrix) · README: [puztrix/README.md](puztrix/README.md) · Guide: [docs/puztrix-guide.html](docs/puztrix-guide.html) · Video: [puztrix/video/puztrix.mp4](puztrix/video/puztrix.mp4) · Original: [puztrix_embedded](https://github.com/joyrider3774/puztrix_embedded)
+- Folder: [puztrix](puztrix)
+- README: [puztrix/README.md](puztrix/README.md)
+- Guide: [docs/puztrix-guide.html](docs/puztrix-guide.html)
+- Video: [puztrix/video/puztrix.mp4](puztrix/video/puztrix.mp4)
+- Original: [puztrix_embedded](https://github.com/joyrider3774/puztrix_embedded)
 
 ### Puzzle Land
 
@@ -59,7 +79,11 @@ A remake of Game Boy puzzler Daedalian Opus: move, rotate and flip the pieces to
 
 <img src="docs/img/gallery/puzzleland-1.png" alt="Puzzle Land title screen" width="256"> <img src="docs/img/gallery/puzzleland-2.png" alt="Puzzle Land in game" width="256">
 
-Folder: [puzzleland](puzzleland) · README: [puzzleland/README.md](puzzleland/README.md) · Guide: [docs/puzzleland-guide.html](docs/puzzleland-guide.html) · Video: [puzzleland/video/puzzleland.mp4](puzzleland/video/puzzleland.mp4) · Original: [puzzleland_embedded](https://github.com/joyrider3774/puzzleland_embedded)
+- Folder: [puzzleland](puzzleland)
+- README: [puzzleland/README.md](puzzleland/README.md)
+- Guide: [docs/puzzleland-guide.html](docs/puzzleland-guide.html)
+- Video: [puzzleland/video/puzzleland.mp4](puzzleland/video/puzzleland.mp4)
+- Original: [puzzleland_embedded](https://github.com/joyrider3774/puzzleland_embedded)
 
 ### Rubido
 
@@ -67,7 +91,11 @@ Peg solitaire: jump pegs over each other and remove as many as you can, on four 
 
 <img src="docs/img/gallery/rubido-1.png" alt="Rubido title screen" width="256"> <img src="docs/img/gallery/rubido-2.png" alt="Rubido in game" width="256">
 
-Folder: [rubido](rubido) · README: [rubido/README.md](rubido/README.md) · Guide: [docs/rubido-guide.html](docs/rubido-guide.html) · Video: [rubido/video/rubido.mp4](rubido/video/rubido.mp4) · Original: [rubido_embedded](https://github.com/joyrider3774/rubido_embedded)
+- Folder: [rubido](rubido)
+- README: [rubido/README.md](rubido/README.md)
+- Guide: [docs/rubido-guide.html](docs/rubido-guide.html)
+- Video: [rubido/video/rubido.mp4](rubido/video/rubido.mp4)
+- Original: [rubido_embedded](https://github.com/joyrider3774/rubido_embedded)
 
 ### Sokoban
 
@@ -75,7 +103,11 @@ Classic Sokoban: push every box onto its spot. 19 level packs with nearly 2000 l
 
 <img src="docs/img/gallery/sokoban-1.png" alt="Sokoban title screen" width="256"> <img src="docs/img/gallery/sokoban-2.png" alt="Sokoban in game" width="256">
 
-Folder: [sokoban](sokoban) · README: [sokoban/README.md](sokoban/README.md) · Guide: [docs/sokoban-guide.html](docs/sokoban-guide.html) · Video: [sokoban/video/sokoban.mp4](sokoban/video/sokoban.mp4) · Original: [sokoban_embedded](https://github.com/joyrider3774/sokoban_embedded)
+- Folder: [sokoban](sokoban)
+- README: [sokoban/README.md](sokoban/README.md)
+- Guide: [docs/sokoban-guide.html](docs/sokoban-guide.html)
+- Video: [sokoban/video/sokoban.mp4](sokoban/video/sokoban.mp4)
+- Original: [sokoban_embedded](https://github.com/joyrider3774/sokoban_embedded)
 
 ### Waternet
 
@@ -83,7 +115,11 @@ Connect the pipes so the water flows: rotate, slide or both. 375 levels over 3 m
 
 <img src="docs/img/gallery/waternet-1.png" alt="Waternet title screen" width="256"> <img src="docs/img/gallery/waternet-2.png" alt="Waternet in game" width="256">
 
-Folder: [waternet](waternet) · README: [waternet/README.md](waternet/README.md) · Guide: [docs/waternet-guide.html](docs/waternet-guide.html) · Video: [waternet/video/waternet.mp4](waternet/video/waternet.mp4) · Original: [waternet_embedded](https://github.com/joyrider3774/waternet_embedded)
+- Folder: [waternet](waternet)
+- README: [waternet/README.md](waternet/README.md)
+- Guide: [docs/waternet-guide.html](docs/waternet-guide.html)
+- Video: [waternet/video/waternet.mp4](waternet/video/waternet.mp4)
+- Original: [waternet_embedded](https://github.com/joyrider3774/waternet_embedded)
 
 ### Znax
 
@@ -91,7 +127,11 @@ Pick 4 same-coloured blocks as the corners of the biggest rectangle you can to c
 
 <img src="docs/img/gallery/znax-1.png" alt="Znax title screen" width="256"> <img src="docs/img/gallery/znax-2.png" alt="Znax in game" width="256">
 
-Folder: [znax](znax) · README: [znax/README.md](znax/README.md) · Guide: [docs/znax-guide.html](docs/znax-guide.html) · Video: [znax/video/znax.mp4](znax/video/znax.mp4) · Original: [znax_embedded](https://github.com/joyrider3774/znax_embedded)
+- Folder: [znax](znax)
+- README: [znax/README.md](znax/README.md)
+- Guide: [docs/znax-guide.html](docs/znax-guide.html)
+- Video: [znax/video/znax.mp4](znax/video/znax.mp4)
+- Original: [znax_embedded](https://github.com/joyrider3774/znax_embedded)
 
 ## Building
 
