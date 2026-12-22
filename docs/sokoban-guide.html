@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sokoban — Player's Guide</title>
+<style>
+  :root{
+    --bg:#0a0d10; --panel:#12171c; --panel2:#192027; --ink:#e8edf1;
+    --dim:#9aa7b3; --accent:#5fd3c0; --accentl:#bff2ea; --alt:#ffc069;
+    --line:#2a3640; --grid:#161d23;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  img{max-width:100%;image-rendering:pixelated;image-rendering:crisp-edges;}
+  a{color:var(--accentl);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  header.hero{background:
+      radial-gradient(120% 140% at 80% -20%, var(--line) 0%, transparent 55%),
+      linear-gradient(180deg,var(--panel2),var(--bg));
+    border-bottom:2px solid var(--accent);padding:38px 0 30px;}
+  .hrow{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .hicon{width:120px;height:120px;border:2px solid var(--line);border-radius:8px;
+    background:var(--bg);flex:0 0 auto;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  .htext h1{margin:0;font-size:2.6rem;letter-spacing:.06em;color:var(--accent);
+    text-shadow:0 2px 0 rgba(0,0,0,.6);font-weight:800;text-transform:uppercase}
+  .htext .sub{color:var(--ink);font-size:1.15rem;margin-top:2px}
+  .htext .by{color:var(--dim);font-size:.9rem;margin-top:8px;letter-spacing:.04em}
+  .badges{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:var(--panel2);border:1px solid var(--line);color:var(--accentl);
+    font-size:.78rem;padding:4px 10px;border-radius:20px;letter-spacing:.04em}
+
+  nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);opacity:.97;
+    border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:4px;flex-wrap:wrap;padding:8px 20px}
+  nav.toc a{color:var(--dim);font-size:.82rem;padding:5px 10px;border-radius:6px}
+  nav.toc a:hover{color:var(--ink);background:var(--panel);text-decoration:none}
+
+  section{padding:34px 0 8px;border-bottom:1px solid var(--grid)}
+  h2{font-size:1.5rem;color:var(--accentl);margin:0 0 4px;letter-spacing:.03em;
+    display:flex;align-items:baseline;gap:10px}
+  h2::before{content:"\25B8";color:var(--accent);font-size:1rem}
+  .lede{color:var(--dim);margin:0 0 20px;max-width:70ch}
+  h3{color:var(--accent);margin:22px 0 8px;font-size:1.05rem}
+  h4{color:var(--accentl);margin:16px 0 4px;font-size:.95rem}
+  p{max-width:74ch}
+  ul{max-width:74ch}
+  li{margin:4px 0}
+  b,strong{color:var(--ink)}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;
+    padding:1px 6px;font-size:.88em;color:var(--accentl)}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,256px))}
+  @media(max-width:600px){.g2{grid-template-columns:1fr}}
+  .shot{border:1px solid var(--line);border-radius:8px;display:block;width:100%}
+  .shotcap{color:var(--dim);font-size:.82rem;text-align:center;margin-top:6px}
+
+  .tw{overflow-x:auto;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:480px;font-size:.9rem}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  thead th{color:var(--accentl);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;
+    border-bottom:2px solid var(--line);white-space:nowrap}
+  tbody tr:hover{background:var(--panel)}
+  td.nm{font-weight:600;color:var(--ink);white-space:nowrap}
+
+  .keys{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:start;
+    max-width:74ch}
+  .kb{background:var(--panel2);border:1px solid var(--dim);border-bottom-width:3px;
+    border-radius:6px;padding:3px 10px;font-weight:700;color:var(--accentl);font-size:.85rem;
+    white-space:nowrap;justify-self:start;text-align:center;min-width:44px}
+
+  .tip{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:8px;padding:12px 16px;margin:14px 0;max-width:74ch}
+  .tip b{color:var(--accentl)}
+
+  footer{padding:28px 0 44px;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hrow">
+      <img class="hicon" src="img/gallery/sokoban-icon.png" alt="Sokoban icon">
+      <div class="htext">
+        <h1>Sokoban</h1>
+        <div class="sub">The classic box pusher. Nearly 2000 levels.</div>
+        <div class="by">by joyrider3774 · for the Thumby Color</div>
+        <div class="badges">
+          <span class="badge">BOX PUSHING</span>
+          <span class="badge">24 LEVEL PACKS</span>
+          <span class="badge">~2000 LEVELS</span>
+          <span class="badge">25-MOVE UNDO</span>
+          <span class="badge">2 SKINS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#start">The game</a>
+  <a href="#play">How to play</a>
+  <a href="#controls">Controls</a>
+  <a href="#features">Features</a>
+  <a href="#credits">Credits</a>
+</div></nav>
+
+<main class="wrap">
+<section id="start">
+  <h2>The game</h2>
+  <p class="lede">Sokoban is a remake of the classic sokoban game. You as the player need
+  to push boxes to specific locations in the level. Once all boxes are pushed to the correct spots
+  the level is finished.</p>
+  <div class="grid g2">
+    <div><img class="shot" src="img/gallery/sokoban-1.png" alt="Sokoban title screen"><div class="shotcap">The title screen</div></div>
+    <div><img class="shot" src="img/gallery/sokoban-2.png" alt="Sokoban in game"><div class="shotcap">In game</div></div>
+  </div>
+</section>
+
+<section id="play">
+  <h2>How to play</h2>
+  <p>Sokoban starts at a main menu, where you choose the level pack you wish to play with left
+  and right when the level pack name is selected (it is between "&lt;&gt;" signs). If you are new to
+  Sokoban, play the "SokWhole" level pack first since its levels are not so hard to solve.</p>
+  <p>When a level pack is loaded the level selector shows up, where you pick the level you wish to
+  play if it has been unlocked yet. Solving the last unlocked level unlocks the next one. Your
+  progress is saved per level pack.</p>
+  <p>Made a wrong push? Hold A to undo moves, up to the last 25. Levels that are bigger than the
+  screen can be looked around in free view.</p>
+</section>
+
+<section id="controls">
+  <h2>Controls</h2>
+  <div class="keys">
+    <span class="kb">✚</span><span>Select menus, options, level packs or levels. Move the player in game, pan around the level in free view</span>
+    <span class="kb">A</span><span>Confirm in menus, level selector and questions asked. Hold it in game to undo moves</span>
+    <span class="kb">B</span><span>Back in options and level selector, ask to quit to the level selector in game, leave free view</span>
+    <span class="kb">LB</span><span>Ask to restart the level</span>
+    <span class="kb">RB</span><span>Enter or leave free view</span>
+    <span class="kb">A + ◀ + ▼</span><span>Show or hide the debug info (frame rate and memory)</span>
+    <span class="kb">MENU</span><span>Hold it for 3 seconds on its own: Mote's engine menu, with volume, brightness and <b>Return to lobby</b></span>
+  </div>
+  <div class="tip"><b>In the Mote emulator</b> the d-pad is the arrow keys, A is <code>.</code> or <code>K</code>, B is <code>,</code> or <code>J</code>, the left bumper is Left Shift and the right bumper is Space.</div>
+</section>
+
+<section id="features">
+  <h2>Features</h2>
+  <ul>
+    <li>24 built in level packs, made from ascii (.sok) level sets, with nearly 2000 levels</li>
+    <li>Levels up to 25x16; levels that are too big are left out</li>
+    <li>Undo system for the last 25 moves</li>
+    <li>2 skins to choose from: default and black &amp; white</li>
+    <li>Sound can be switched on or off</li>
+    <li>Free view mode to look around levels that are bigger than the screen</li>
+    <li>Progress per level pack, the options and the chosen skin are saved</li></ul>
+</section>
+
+<section id="credits">
+  <h2>Credits</h2>
+<p>Game is an adaptation from the gp2x version i (willems davy, aka joyrider3774) initially made many years ago</p>
+<h3>Graphics</h3>
+<ul><li>wall (adapted): <a href="https://opengameart.org/content/sokoban-pack">1001.com</a> - <a href="https://creativecommons.org/licenses/by-sa/3.0/">Attribution-ShareAlike 3.0 Unported</a></li><li>floor (adapted): <a href="https://opengameart.org/content/sokoban-100-tiles">Kenney Sokoban tiles</a> - <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a></li><li>player (adapted): <a href="https://opengameart.org/content/sokoban-100-tiles">Kenney Sokoban tiles</a> - <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a></li><li>box (adapted): <a href="https://opengameart.org/content/boxes-and-crates-svg-and-pngs">SpriteAttack boxes and crates</a> - <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a></li></ul>
+<h3>Level (pack) Authors</h3>
+<p>The Game uses Levels created by different Authors almost all levelpacks are loaded through level set sok files.</p>
+<p>I used the sok files available for download on <a href="http://sokobano.de/en/levels.php">http://sokobano.de/en/levels.php</a> as they contained the Authors as well as the title of the levels and comments in the files. I implemented a parser for these levels so they can now be used with the game.</p>
+<p>Back when i initially created the game for the gp2x i had my own format and this is still used when people create their own levels (inside the game). One such level pack that is still available like this is the &quot;pimpernel&quot; level pack.</p>
+<p>Below you can find all authors and details for the different .sok files that is supplied with this game.</p>
+<h4>696.sok</h4>
+<ul><li>Author: Dries de Clercq</li></ul>
+<h4>Minicosmos.sok</h4>
+<ul><li>Author: Aymeric du Peloux</li><li>Homepage:  <a href="https://aymericdupeloux.wixsite.com/sokoban">https://aymericdupeloux.wixsite.com/sokoban</a></li></ul>
+<h4>Microcosmos.sok</h4>
+<ul><li>Author: Aymeric du Peloux</li><li>Homepage:  <a href="https://aymericdupeloux.wixsite.com/sokoban">https://aymericdupeloux.wixsite.com/sokoban</a></li></ul>
+<h4>Nabokosmos.sok</h4>
+<ul><li>Author: Aymeric du Peloux</li><li>Homepage:  <a href="https://aymericdupeloux.wixsite.com/sokoban">https://aymericdupeloux.wixsite.com/sokoban</a></li></ul>
+<h4>Picokosmos.sok</h4>
+<ul><li>Author: Aymeric du Peloux</li><li>Homepage:  <a href="https://aymericdupeloux.wixsite.com/sokoban">https://aymericdupeloux.wixsite.com/sokoban</a></li></ul>
+<h4>Cosmopoly.sok</h4>
+<ul><li>Author: Aymeric du Peloux</li><li>Homepage:  <a href="https://aymericdupeloux.wixsite.com/sokoban">https://aymericdupeloux.wixsite.com/sokoban</a></li></ul>
+<h4>Myriocosmos.sok</h4>
+<ul><li>Author: Aymeric du Peloux</li><li>Homepage:  <a href="https://aymericdupeloux.wixsite.com/sokoban">https://aymericdupeloux.wixsite.com/sokoban</a></li></ul>
+<h4>Cosmonotes.sok</h4>
+<ul><li>Author: Aymeric du Peloux</li><li>Homepage:  <a href="https://aymericdupeloux.wixsite.com/sokoban">https://aymericdupeloux.wixsite.com/sokoban</a></li></ul>
+<h4>GRIGoRusha 2001.sok</h4>
+<ul><li>Author: Evgeniy Grigoriev (GRIGoRusha)</li><li>Homepage:  <a href="http://grigr.narod.ru/">http://grigr.narod.ru/</a></li></ul>
+<h4>GRIGoRusha 2002.sok</h4>
+<ul><li>Author: Evgeniy Grigoriev (GRIGoRusha)</li><li>Homepage:  <a href="http://grigr.narod.ru/">http://grigr.narod.ru/</a></li></ul>
+<h4>GRIGoRusha Remodel Club.sok</h4>
+<ul><li>Author: Evgeniy Grigoriev (GRIGoRusha)</li><li>Homepage:  <a href="http://grigr.narod.ru/">http://grigr.narod.ru/</a></li></ul>
+<h4>GRIGoRusha Special.sok</h4>
+<ul><li>Author: Evgeniy Grigoriev (GRIGoRusha)</li><li>Homepage:  <a href="http://grigr.narod.ru/">http://grigr.narod.ru/</a></li></ul>
+<h4>GRIGoRusha Star.sok</h4>
+<ul><li>Author: Evgeniy Grigoriev (GRIGoRusha)</li><li>Homepage:  <a href="http://grigr.narod.ru/">http://grigr.narod.ru/</a></li></ul>
+<h4>GRIGoRusha Sun.sok</h4>
+<ul><li>Author: Evgeniy Grigoriev (GRIGoRusha)</li><li>Homepage:  <a href="http://grigr.narod.ru/">http://grigr.narod.ru/</a></li></ul>
+<h4>SokEvo.sok</h4>
+<ul><li>Author: Lee J Haywood</li><li>Homepage:  <a href="https://ljhaywood.uk/games/sokoban/">https://ljhaywood.uk/games/sokoban/</a></li></ul>
+<h4>SokHard.sok</h4>
+<ul><li>Author: Lee J Haywood</li><li>Homepage:  <a href="https://ljhaywood.uk/games/sokoban/">https://ljhaywood.uk/games/sokoban/</a></li></ul>
+<h4>SokWhole.sok</h4>
+<ul><li>Author: Lee J Haywood</li><li>Homepage:  <a href="https://ljhaywood.uk/games/sokoban/">https://ljhaywood.uk/games/sokoban/</a></li></ul>
+<h4>LOMA.sok</h4>
+<ul><li>Author: Lee J Haywood</li><li>Homepage:  <a href="https://ljhaywood.uk/games/sokoban/">https://ljhaywood.uk/games/sokoban/</a></li></ul>
+<h4>Erim Sever Collection.sok</h4>
+<ul><li>Author: Erim Sever</li><li>Homepage: <a href="https://web.archive.org/web/20191029215423/http://www.erimsever.com/e_sokoban.htm">https://web.archive.org/web/20191029215423/http://www.erimsever.com/e_sokoban.htm</a></li></ul>
+</section>
+
+</main>
+<footer><div class="wrap">Sokoban · by joyrider3774 · a Mote engine game for the Thumby Color ·
+<a href="https://github.com/joyrider3774/sokoban_embedded">the original sokoban_embedded</a></div></footer>
+</body>
+</html>

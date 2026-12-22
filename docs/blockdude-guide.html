@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockdude — Player's Guide</title>
+<style>
+  :root{
+    --bg:#0b100c; --panel:#131c15; --panel2:#1a261d; --ink:#e6f0e6;
+    --dim:#9db3a0; --accent:#8fd46a; --accentl:#cdeeb8; --alt:#7fc8ff;
+    --line:#2b3d2e; --grid:#172219;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  img{max-width:100%;image-rendering:pixelated;image-rendering:crisp-edges;}
+  a{color:var(--accentl);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  header.hero{background:
+      radial-gradient(120% 140% at 80% -20%, var(--line) 0%, transparent 55%),
+      linear-gradient(180deg,var(--panel2),var(--bg));
+    border-bottom:2px solid var(--accent);padding:38px 0 30px;}
+  .hrow{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .hicon{width:120px;height:120px;border:2px solid var(--line);border-radius:8px;
+    background:var(--bg);flex:0 0 auto;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  .htext h1{margin:0;font-size:2.6rem;letter-spacing:.06em;color:var(--accent);
+    text-shadow:0 2px 0 rgba(0,0,0,.6);font-weight:800;text-transform:uppercase}
+  .htext .sub{color:var(--ink);font-size:1.15rem;margin-top:2px}
+  .htext .by{color:var(--dim);font-size:.9rem;margin-top:8px;letter-spacing:.04em}
+  .badges{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:var(--panel2);border:1px solid var(--line);color:var(--accentl);
+    font-size:.78rem;padding:4px 10px;border-radius:20px;letter-spacing:.04em}
+
+  nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);opacity:.97;
+    border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:4px;flex-wrap:wrap;padding:8px 20px}
+  nav.toc a{color:var(--dim);font-size:.82rem;padding:5px 10px;border-radius:6px}
+  nav.toc a:hover{color:var(--ink);background:var(--panel);text-decoration:none}
+
+  section{padding:34px 0 8px;border-bottom:1px solid var(--grid)}
+  h2{font-size:1.5rem;color:var(--accentl);margin:0 0 4px;letter-spacing:.03em;
+    display:flex;align-items:baseline;gap:10px}
+  h2::before{content:"\25B8";color:var(--accent);font-size:1rem}
+  .lede{color:var(--dim);margin:0 0 20px;max-width:70ch}
+  h3{color:var(--accent);margin:22px 0 8px;font-size:1.05rem}
+  h4{color:var(--accentl);margin:16px 0 4px;font-size:.95rem}
+  p{max-width:74ch}
+  ul{max-width:74ch}
+  li{margin:4px 0}
+  b,strong{color:var(--ink)}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;
+    padding:1px 6px;font-size:.88em;color:var(--accentl)}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,256px))}
+  @media(max-width:600px){.g2{grid-template-columns:1fr}}
+  .shot{border:1px solid var(--line);border-radius:8px;display:block;width:100%}
+  .shotcap{color:var(--dim);font-size:.82rem;text-align:center;margin-top:6px}
+
+  .tw{overflow-x:auto;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:480px;font-size:.9rem}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  thead th{color:var(--accentl);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;
+    border-bottom:2px solid var(--line);white-space:nowrap}
+  tbody tr:hover{background:var(--panel)}
+  td.nm{font-weight:600;color:var(--ink);white-space:nowrap}
+
+  .keys{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:start;
+    max-width:74ch}
+  .kb{background:var(--panel2);border:1px solid var(--dim);border-bottom-width:3px;
+    border-radius:6px;padding:3px 10px;font-weight:700;color:var(--accentl);font-size:.85rem;
+    white-space:nowrap;justify-self:start;text-align:center;min-width:44px}
+
+  .tip{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:8px;padding:12px 16px;margin:14px 0;max-width:74ch}
+  .tip b{color:var(--accentl)}
+
+  footer{padding:28px 0 44px;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hrow">
+      <img class="hicon" src="img/gallery/blockdude-icon.png" alt="Blockdude icon">
+      <div class="htext">
+        <h1>Blockdude</h1>
+        <div class="sub">Pick up the blocks, build your stairs, reach the door.</div>
+        <div class="by">by joyrider3774 · for the Thumby Color</div>
+        <div class="badges">
+          <span class="badge">PUZZLE PLATFORMER</span>
+          <span class="badge">25 LEVELS</span>
+          <span class="badge">2 LEVEL PACKS</span>
+          <span class="badge">5 SKINS</span>
+          <span class="badge">FREE VIEW</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#start">The game</a>
+  <a href="#play">How to play</a>
+  <a href="#controls">Controls</a>
+  <a href="#features">Features</a>
+  <a href="#credits">Credits</a>
+</div></nav>
+
+<main class="wrap">
+<section id="start">
+  <h2>The game</h2>
+  <p class="lede">Blockdude is a remake of the TI calculator game by Brandon Sterner and of
+  the Blockman game by Soleau Software. Move the player to the exit door by picking up blocks and
+  placing them so you can climb your way there.</p>
+  <div class="grid g2">
+    <div><img class="shot" src="img/gallery/blockdude-1.png" alt="Blockdude title screen"><div class="shotcap">The title screen</div></div>
+    <div><img class="shot" src="img/gallery/blockdude-2.png" alt="Blockdude in game"><div class="shotcap">In game</div></div>
+  </div>
+</section>
+
+<section id="play">
+  <h2>How to play</h2>
+  <p>The aim of the game, in any level, is to move the player to the exit door. You need to
+  make a path to the door by picking up blocks and placing them on strategic spots so you can reach
+  it. The player automatically climbs onto a block or ground one step higher if you keep moving left
+  or right in front of it.</p>
+  <p>If the level is bigger than the screen can show, press the right bumper to enter free view and
+  pan around the level with the d-pad. Press B or the right bumper again to go back to the
+  player.</p>
+  <p>After you solve a level, the next level of that level pack is unlocked. There are two packs:
+  the 21 levels of Blockman by Soleau Software, and 4 levels by Willems Davy.</p>
+</section>
+
+<section id="controls">
+  <h2>Controls</h2>
+  <div class="keys">
+    <span class="kb">✚</span><span>Menus and level selector. In game: move left or right, up picks up or drops a block. In free view: pan around the level</span>
+    <span class="kb">A</span><span>Confirm. In game: pick up or drop a block</span>
+    <span class="kb">B</span><span>Back. In game: ask to quit to the level selector, or leave free view</span>
+    <span class="kb">LB</span><span>Ask to restart the level</span>
+    <span class="kb">RB</span><span>Enter or leave free view</span>
+    <span class="kb">A + ◀ + ▼</span><span>Show or hide the debug info (frame rate and memory)</span>
+    <span class="kb">MENU</span><span>Hold it for 3 seconds on its own: Mote's engine menu, with volume, brightness and <b>Return to lobby</b></span>
+  </div>
+  <div class="tip"><b>In the Mote emulator</b> the d-pad is the arrow keys, A is <code>.</code> or <code>K</code>, B is <code>,</code> or <code>J</code>, the left bumper is Left Shift and the right bumper is Space.</div>
+</section>
+
+<section id="features">
+  <h2>Features</h2>
+  <ul>
+    <li>21 levels from Blockman by Soleau Software and 4 levels by Willems Davy, in 2 level packs</li>
+    <li>5 skins to choose from</li>
+    <li>Sound can be switched on or off</li>
+    <li>Free view mode, to look around levels that are bigger than the screen</li>
+    <li>Progress per level pack, the options and the chosen skin are saved</li></ul>
+</section>
+
+<section id="credits">
+  <h2>Credits</h2>
+<p>The Blockdude game idea was created by Soleau Software for the dos blockman game and Brandon Sterner for the Ti Calculator based game. I don&#x27;t know who invented the idea first.</p>
+<p>The Game uses 21 levels from the Soleau Software blockman dos game. At The time i had created the gp2x version i had gotten approval to use these levels</p>
+<p>The game has 5 skins using tilesets created by different people / games</p>
+<ul><li>Default Skin: Based on a Remake of the flatskin made for the gp2x version by Fusion Power</li><li>Tech Skin: Based on a skin made for the gp2x version by fusion power</li><li>Ti Skin: Based on the assets from the Ti calculator game by brandon Sterner</li><li>Kenney skin: Based on the 1 bit platformer pack <a href="https://kenney-assets.itch.io/1-bit-platformer-pack">https://kenney-assets.itch.io/1-bit-platformer-pack</a> - <a href="https://www.kenney.nl">https://www.kenney.nl</a></li><li>Flat Skin: Based on the flash game created by Klas Kroon and Kris Katiesen, i had gotten permission at the time of creating the gp2x version to use these assets</li></ul>
+</section>
+
+</main>
+<footer><div class="wrap">Blockdude · by joyrider3774 · a Mote engine game for the Thumby Color ·
+<a href="https://github.com/joyrider3774/blockdude_embedded">the original blockdude_embedded</a></div></footer>
+</body>
+</html>
