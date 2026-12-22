@@ -52,6 +52,10 @@ mote push path/to/sokoban --launch    # build and send it to a connected Thumby 
 
 `icon.png` is the launcher icon, `mote bake` turns it into `src/icon.h`.
 
+## Regenerating the art and levels
+The skin images and level packs are kept in `assets/.original/`; the Python tools in `tools/` turn
+them into the headers in `src/`. See [tools/README.md](tools/README.md).
+
 ## How the port works
 - `src/game.c` is the Mote module. It calls the game's `Game_Setup` once and `Game_Loop` every
   frame at the game's own 30 frames a second, and copies the finished frame to the display.

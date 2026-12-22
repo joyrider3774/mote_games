@@ -57,5 +57,9 @@ mote push path/to/rubido --launch    # build and send it to a connected Thumby C
   Thumby Color's own build.
 - The rest is the game itself, converted from C++ to C, since Mote builds game modules in C.
 
+## Regenerating the art
+The headers in `src/images/default` are generated from the PNGs in `assets/.original/skins` by
+`python tools/convert_skins.py` (Python 3 + Pillow); see [tools/README.md](tools/README.md).
+
 ## License
 See [LICENSE](LICENSE).

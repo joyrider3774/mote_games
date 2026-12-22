@@ -54,5 +54,9 @@ mote push path/to/formula1 --launch    # build and send it to a connected Thumby
 - Only the default skin's RGB565 pictures (`src/images/default`) are built in, as on the Thumby
   Color's own build; the four bit and one bit picture code is there but not used.
 
+## Regenerating the art
+The headers in `src/images/default` are generated from the PNGs in `assets/.original/skins` by
+`python tools/convert_skins.py` (Python 3 + Pillow); see [tools/README.md](tools/README.md).
+
 ## License
 See [LICENSE](LICENSE).

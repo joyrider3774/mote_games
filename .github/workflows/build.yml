@@ -59,8 +59,18 @@ jobs:
       - name: Install the toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gcc gcc-arm-none-eabi libnewlib-arm-none-eabi python3
+          sudo apt-get install -y --no-install-recommends gcc gcc-arm-none-eabi libnewlib-arm-none-eabi python3 python3-pil
           arm-none-eabi-gcc --version | head -n 1
+
+      # src/ holds headers generated from assets/.original by the game's own tools/: they have to
+      # match, or an edited picture or level never made it into the game
+      - name: Check the generated headers of ${{ matrix.game }}
+        run: |
+          shopt -s nullglob
+          for tool in ${{ matrix.game }}/tools/convert_*.py; do
+            echo "$tool --verify"
+            python3 "$tool" --verify
+          done
 
       - name: Build ${{ matrix.game }}
         run: bash tools/build.sh mote dist ${{ matrix.game }}

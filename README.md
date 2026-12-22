@@ -66,6 +66,8 @@ to, and with all 8 taken the games play on without saving.
 `.github/workflows/build.yml` only runs by hand: Actions > Build > Run workflow. It builds every
 game (every folder with a `src/game.c`):
 
+- each game's generators run with `--verify` first, so a picture or level edited in
+  `assets/.original/` without regenerating its header fails the build;
 - each game's `<Name>.mote` is an artifact of its own, and `mote-games` holds all of them;
 - fill in the release tag when starting it (for example `v1.0.0`) and the run also publishes the
   `.mote` files as a GitHub release under that tag;
@@ -83,8 +85,10 @@ source file per device. Mote builds game modules in C, so each port:
   buffer and the drawing calls into it, the buttons (the bumpers are L and R), a square wave tone
   generator mixed into Mote's audio, the clock, a small heap for the game's `malloc` inside Mote's
   arena, and saving through the game's Mote save slot;
-- keeps the game's original source art, levels and sounds in `assets/.original/` (the dot keeps
-  `mote bake` from turning them into headers; see each `assets/README.md`), with a 60x60
+- keeps the game's original source art and levels in `assets/.original/` (the dot keeps
+  `mote bake` from turning them into headers; see each `assets/README.md`) and the Python tools
+  that generate `src/`'s image and level headers from them in `tools/` (see each
+  `tools/README.md`; they need Pillow, and `--verify` checks `src/` is up to date), with a 60x60
   `icon.png` from the box art and a one-line `arcade_description.txt` for Mote's gallery;
 - adds `src/game.c`, the Mote module, which runs the game at its own frame rate and copies each
   finished frame to the display from both cores.

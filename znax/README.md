@@ -62,5 +62,9 @@ mote push path/to/znax --launch    # build and send it to a connected Thumby Col
 Game remake created by Willems Davy, original game by Nick Kouvaris. All graphics were made by
 Willems Davy, initially for the gp2x version.
 
+## Regenerating the art
+The headers in `src/images/default` are generated from the PNGs in `assets/.original/skins` by
+`python tools/convert_skins.py` (Python 3 + Pillow); see [tools/README.md](tools/README.md).
+
 ## License
 See [LICENSE](LICENSE).
