@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worm — Player's Guide</title>
+<style>
+  :root{
+    --bg:#050805; --panel:#0c120c; --panel2:#131c13; --ink:#eef5ee;
+    --dim:#98a898; --accent:#3ee63e; --accentl:#c2ffc2; --alt:#ff4fff;
+    --line:#24382a; --grid:#111a12;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  img{max-width:100%;image-rendering:pixelated;image-rendering:crisp-edges;}
+  a{color:var(--accentl);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  header.hero{background:
+      radial-gradient(120% 140% at 80% -20%, var(--line) 0%, transparent 55%),
+      linear-gradient(180deg,var(--panel2),var(--bg));
+    border-bottom:2px solid var(--accent);padding:38px 0 30px;}
+  .hrow{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .hicon{width:120px;height:120px;border:2px solid var(--line);border-radius:8px;
+    background:var(--bg);flex:0 0 auto;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  .htext h1{margin:0;font-size:2.6rem;letter-spacing:.06em;color:var(--accent);
+    text-shadow:0 2px 0 rgba(0,0,0,.6);font-weight:800;text-transform:uppercase}
+  .htext .sub{color:var(--ink);font-size:1.15rem;margin-top:2px}
+  .htext .by{color:var(--dim);font-size:.9rem;margin-top:8px;letter-spacing:.04em}
+  .badges{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:var(--panel2);border:1px solid var(--line);color:var(--accentl);
+    font-size:.78rem;padding:4px 10px;border-radius:20px;letter-spacing:.04em}
+
+  nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);opacity:.97;
+    border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:4px;flex-wrap:wrap;padding:8px 20px}
+  nav.toc a{color:var(--dim);font-size:.82rem;padding:5px 10px;border-radius:6px}
+  nav.toc a:hover{color:var(--ink);background:var(--panel);text-decoration:none}
+
+  section{padding:34px 0 8px;border-bottom:1px solid var(--grid)}
+  h2{font-size:1.5rem;color:var(--accentl);margin:0 0 4px;letter-spacing:.03em;
+    display:flex;align-items:baseline;gap:10px}
+  h2::before{content:"\25B8";color:var(--accent);font-size:1rem}
+  .lede{color:var(--dim);margin:0 0 20px;max-width:70ch}
+  h3{color:var(--accent);margin:22px 0 8px;font-size:1.05rem}
+  h4{color:var(--accentl);margin:16px 0 4px;font-size:.95rem}
+  p{max-width:74ch}
+  ul{max-width:74ch}
+  li{margin:4px 0}
+  b,strong{color:var(--ink)}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;
+    padding:1px 6px;font-size:.88em;color:var(--accentl)}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,256px))}
+  @media(max-width:600px){.g2{grid-template-columns:1fr}}
+  .shot{border:1px solid var(--line);border-radius:8px;display:block;width:100%}
+  .shotcap{color:var(--dim);font-size:.82rem;text-align:center;margin-top:6px}
+
+  .tw{overflow-x:auto;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:480px;font-size:.9rem}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  thead th{color:var(--accentl);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;
+    border-bottom:2px solid var(--line);white-space:nowrap}
+  tbody tr:hover{background:var(--panel)}
+  td.nm{font-weight:600;color:var(--ink);white-space:nowrap}
+
+  .keys{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:start;
+    max-width:74ch}
+  .kb{background:var(--panel2);border:1px solid var(--dim);border-bottom-width:3px;
+    border-radius:6px;padding:3px 10px;font-weight:700;color:var(--accentl);font-size:.85rem;
+    white-space:nowrap;justify-self:start;text-align:center;min-width:44px}
+
+  .tip{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:8px;padding:12px 16px;margin:14px 0;max-width:74ch}
+  .tip b{color:var(--accentl)}
+
+  footer{padding:28px 0 44px;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hrow">
+      <img class="hicon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAADJUlEQVR4nO2cQZKDIBBF6SlP4RFnkXWOkPUs5oheg6mSmhozRNJi8wH5b5GFQSGdJzagilscAfCBqIQw0DBoNIjpxbY5ucdiWsYpSgbia4lmL6t681q4gUZXNHrFe/9vi4jYl5lTJZ/Kz6+t2dtLf5w39bqckjE0urbRxZm1VoZv015reDoOHBp9eaMP9rDVfMzLbSJodLNGz2UtkI2zet9tj7DdNxztzHECNLq20fE/efQf1mTZ40CjKwZ6yUxUg8XvZV/yj49BVvTbNdDoMfLoEpzPEEpAo/sx2irTLMeZbMfqd9FoEEME2mtyocIMEegWuGDWITtzHZyPHgJ2HSAYaBAMNAgGuo2sY29WOg1nomNodHWjFfecbTNW1YzH8r5B1YdwhaDRHY0M9fdbnpj56329kUZffq5j+TsP0l4/uXxbPx+uRZKtotEg5E0mgLknfnZowpnxhauQRjdidAs93VexujTPxSw2LaTRg6ywPIz8jTMWTd79wLWQRg/SR89Gx8kzGgiNBjFljrLu0ZZHVplhoNEgpGAGGkZfmIzYs48mp4xG2qqBRpNAW8lmPjSaBJjegWCgQTDQIBhoEFfJOjZ4l7pLRCr9ZBoNQno3V9afkLa4BbtpNIgujfZZ/lp5vXejYHpJh0YPsgqu5kwvnN43/rZE302jQUzXcFk25sY+xltse3kNNBrEpPcFjz/Ytsx2fq+fn64oNBqEHO2tkHb7nbadbwN+PoRGt5p17F3Ze3G5FjQaxK4gtbIRfzmXAzS6+tt2NwZhxlEePlpDQqNBSDnvNL2qb3hcaguN7t/o3wpeV9HmWnU5aPRVjD6KXM7lAI0GIT2uQ/cIjQZRRCXbXNvFz8s4xRM0yKdsFC2k0T2vgqfvppCjp1H8BK7VXlbngaIuGg2ivcv9zchoDbPRE8E0uh2mgfzNy2eMWsg+epA+enGDQKNBTKp+yioDvblhodGNvyUs742HdzcsNLrxPFrT2w7sbwyNHuRNjsNAo0Ew0CAYaBAMNAgGGgQDDYKBBsFAg2CgQTDQIBhoEAw0CAYaBAMNgoEGwUCDYKAdhh+TnO02/m65MQAAAABJRU5ErkJggg==" alt="Worm icon">
+      <div class="htext">
+        <h1>Worm</h1>
+        <div class="sub">Hold to climb, let go to fall. How far can you fly?</div>
+        <div class="by">by joyrider3774 · for the Thumby Color</div>
+        <div class="badges">
+          <span class="badge">CAVE FLYER</span>
+          <span class="badge">5 GAME MODES</span>
+          <span class="badge">23 FIXED LEVELS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#start">The game</a>
+  <a href="#play">How to play</a>
+  <a href="#controls">Controls</a>
+  <a href="#gamemodes">Game modes</a>
+  <a href="#credits">Credits</a>
+</div></nav>
+
+<main class="wrap">
+<section id="start">
+  <h2>The game</h2>
+  <p class="lede">Worm is a remake of the classic copter / worm game: fly as far as you can
+  through a cave that never ends. It is the 128x128 version of the SDL3 Worm, with the same five game
+  modes and fixed levels.</p>
+  <div class="grid g2">
+    <div><img class="shot" src="data:image/png;base64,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" alt="Worm title screen"><div class="shotcap">The title screen</div></div>
+    <div><img class="shot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAC8klEQVR4nO2da27jMAwGzcIH6zkC5HQFek0Vm+waxqp+yKb06TGD/CgQRxI0IinbcWrTP8LzYV/f0zbh+Xj/sX/YIWfaCdExXr3HHa272Go8+3jezS2N7oxg/7CTHe23E6JjvHqvcDwfa/P29b3VtO+6i9sMmftKpdh47E4Y9pGCphWaFBSej/Xr18H5Bv5++yHqq3wKKjaej0Xj+7V+L0fobQ3XKkg7kvHMhdPiuszYiRS0LI5MKegktY0H3LDp068xSMemcOFT4MbfIgwqECAGAWIQIAYBYhAgBgFiECAGAWIQIAYBYhAgBgFiECAGAWIQIAYBYhAgBgFiECAGAWIQIAYBYhAgBgFiECAGAWIQICbh+YCrT0C94CvAGxABYhDQdwqKc9ECSekFEdBlBMTrHTYgAgapATHsUF8QAT1FAKm/qAByiAekoKoe1E5a1O4JJ0yjpqCkqSTRu0IKEjMfrGgqbbcnYjE2YjHYEECiL0WVMx2mcahSwEgm2AWJQYCYmnZBfZC4l6u7BrRYDBLvfncdAVbQ39WV3LWAak/xVuMZQ0A+bqfwedBFbfc+7kcjAqzgjQp3N7sNNiLAC6uuUDeyDZUguS0IAAAAAAAAAAD9wsWkI8Lqmpz5TxdfSxGDADEIEIOAXgSEP9VKfYe7QRzuCd+d95B3m9F5BLDqlQL+m33jrCIdn6+lMPWlBazXPrNfOgUx+8oIGK7qmlVaA8g8pQWQeZQ1gNkXRMBw6b4SATvznpz3l5aGu8RwFju/5K9UXQQcMftPOtyvAf7zHlvG7K8CWPKFybMOebjnNNySHDYCMg+hFYgAMa7PCXPiXFQAJ1kekILE2PVF7Z5wbBo1BSVNJYneFVKQmPlgRVNpM1PTz9WEEYvBhgASfXURgJIS/8KkNmzqnppqQB8kVjIEiE1wHiCm7ggI7RSDa1cTrHIBA/jrWkABE7f3kGMI0AbHbl/NCgj5F3WRcGlEQMh2o0JbJ4b7+fpw6a2c/ADvj/4rlGl9MAAAAABJRU5ErkJggg==" alt="Worm in game"><div class="shotcap">In game</div></div>
+  </div>
+</section>
+
+<section id="play">
+  <h2>How to play</h2>
+  <p>Hold A to make the worm climb and let go to let it fall. It keeps the speed it had, so
+  it is steered with short presses rather than by holding. Don't touch the walls of the cave or the
+  blocks in it. Every slice of cave you pass is a point.</p>
+  <p>On the title screen left and right pick the game mode, up and down the level. Levels 1 to 23 are
+  the same cave every time and each keeps its own high score per mode. Rnd1 picks one of them at
+  random, Rnd2 a random level above them, which all share one high score.</p>
+</section>
+
+<section id="controls">
+  <h2>Controls</h2>
+  <div class="keys">
+    <span class="kb">A</span><span>Start a game, hold to climb</span>
+    <span class="kb">◀ ▶</span><span>Choose the game mode on the title screen</span>
+    <span class="kb">▲ ▼</span><span>Choose the level on the title screen</span>
+    <span class="kb">B</span><span>Back to the title screen</span>
+    <span class="kb">A + ◀ + ▼</span><span>Show or hide the debug info (frame rate and memory)</span>
+    <span class="kb">MENU</span><span>Hold it for 3 seconds on its own: Mote's engine menu, with volume, brightness and <b>Return to lobby</b></span>
+  </div>
+  <div class="tip"><b>In the Mote emulator</b> the d-pad is the arrow keys, A is <code>.</code> or <code>K</code>, B is <code>,</code> or <code>J</code>.</div>
+</section>
+
+<section id="gamemodes">
+  <h2>Game modes</h2>
+  <ul>
+  <li><b>A</b>: the cave narrows, blocks to fly around, a constant slower speed</li>
+  <li><b>B</b>: the cave keeps its size, no blocks, the speed goes up</li>
+  <li><b>C</b>: the cave keeps its size, fewer blocks, the speed goes up</li>
+  <li><b>D</b>: the cave narrows, no blocks, the speed goes up</li>
+  <li><b>E</b>: collect the yellow squares, missing one ends the game</li>
+</ul>
+</section>
+
+<section id="credits">
+  <h2>Credits</h2>
+<p>Worm was created by Willems Davy. The game was made possible after watching this youtube movie: <a href="https://www.youtube.com/watch?v=W-3okcjOFnY">https://www.youtube.com/watch?v=W-3okcjOFnY</a></p>
+</section>
+
+</main>
+<footer><div class="wrap">Worm · by joyrider3774 · a Mote engine game for the Thumby Color ·
+<a href="https://github.com/joyrider3774/worm_embedded">the original worm_embedded</a></div></footer>
+</body>
+</html>

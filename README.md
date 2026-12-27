@@ -121,6 +121,18 @@ Connect the pipes so the water flows: rotate, slide or both. 375 levels over 3 m
 - Video: [waternet/video/waternet.mp4](waternet/video/waternet.mp4)
 - Original: [waternet_embedded](https://github.com/joyrider3774/waternet_embedded)
 
+### Worm
+
+Hold A to climb, let go to fall: fly the worm as far as you can through an endless cave, in five game modes with 23 fixed levels.
+
+<img src="docs/img/gallery/worm-1.png" alt="Worm title screen" width="256"> <img src="docs/img/gallery/worm-2.png" alt="Worm in game" width="256">
+
+- Folder: [worm](worm)
+- README: [worm/README.md](worm/README.md)
+- Guide: [docs/worm-guide.html](docs/worm-guide.html)
+- Video: [worm/video/worm.mp4](worm/video/worm.mp4)
+- Original: [worm_embedded](https://github.com/joyrider3774/worm_embedded)
+
 ### Znax
 
 Pick 4 same-coloured blocks as the corners of the biggest rectangle you can to clear it, against the clock. 2 timer modes, high scores.
