@@ -1,0 +1,10 @@
+GFX:
+Background + Ladder + floor : Commercial: Pixel Art Snowy Forest by edermunizz. https://edermunizz.itch.io/pixel-art-snowy-forest https://www.gamedevmarket.net/asset/pixel-art-snowy-forest-7308/
+Player + enemy level Key : Commercial: 2D Painterly Tiles by Ravenmore https://ravenmore.itch.io/2d-painterly-tiles https://www.gamedevmarket.net/asset/painterly-platformer-pack-1126/
+colored pickup orbs: free : 2D Pickups Pack by RavenMore https://ravenmore.itch.io/2d-pickups-pack https://www.gamedevmarket.net/asset/2d-pickups-pack-1217/
+Red Enemy: Free : PIPOYA FREE RPG Character Sprites 32x32 by Pipoya (Enemy 15-3.png) https://pipoya.itch.io/pipoya-free-rpg-character-sprites-32x32
+Music:
+Created using https://strofe.com/referrer/joyrider3774 AI assisted music creation
+Sound
+​Jump: created using BFXR
+Coin + Death + Level Finish: 8 bit Action music & sfx by Joel Steudler

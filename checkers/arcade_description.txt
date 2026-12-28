@@ -1,0 +1,1 @@
+The classic board game against the computer: four difficulties, a jump heuristic, and the games won, lost and drawn at every difficulty saved.

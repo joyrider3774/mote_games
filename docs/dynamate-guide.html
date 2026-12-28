@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamate — Player's Guide</title>
+<style>
+  :root{
+    --bg:#140c06; --panel:#21140a; --panel2:#2e1c0e; --ink:#fff4e0;
+    --dim:#c8b48c; --accent:#ffd400; --accentl:#fff0a0; --alt:#3cc84a;
+    --line:#4a3420; --grid:#1a1008;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  img{max-width:100%;image-rendering:pixelated;image-rendering:crisp-edges;}
+  a{color:var(--accentl);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  header.hero{background:
+      radial-gradient(120% 140% at 80% -20%, var(--line) 0%, transparent 55%),
+      linear-gradient(180deg,var(--panel2),var(--bg));
+    border-bottom:2px solid var(--accent);padding:38px 0 30px;}
+  .hrow{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .hicon{width:120px;height:120px;border:2px solid var(--line);border-radius:8px;
+    background:var(--bg);flex:0 0 auto;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  .htext h1{margin:0;font-size:2.6rem;letter-spacing:.06em;color:var(--accent);
+    text-shadow:0 2px 0 rgba(0,0,0,.6);font-weight:800;text-transform:uppercase}
+  .htext .sub{color:var(--ink);font-size:1.15rem;margin-top:2px}
+  .htext .by{color:var(--dim);font-size:.9rem;margin-top:8px;letter-spacing:.04em}
+  .badges{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:var(--panel2);border:1px solid var(--line);color:var(--accentl);
+    font-size:.78rem;padding:4px 10px;border-radius:20px;letter-spacing:.04em}
+
+  nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);opacity:.97;
+    border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:4px;flex-wrap:wrap;padding:8px 20px}
+  nav.toc a{color:var(--dim);font-size:.82rem;padding:5px 10px;border-radius:6px}
+  nav.toc a:hover{color:var(--ink);background:var(--panel);text-decoration:none}
+
+  section{padding:34px 0 8px;border-bottom:1px solid var(--grid)}
+  h2{font-size:1.5rem;color:var(--accentl);margin:0 0 4px;letter-spacing:.03em;
+    display:flex;align-items:baseline;gap:10px}
+  h2::before{content:"\25B8";color:var(--accent);font-size:1rem}
+  .lede{color:var(--dim);margin:0 0 20px;max-width:70ch}
+  h3{color:var(--accent);margin:22px 0 8px;font-size:1.05rem}
+  h4{color:var(--accentl);margin:16px 0 4px;font-size:.95rem}
+  p{max-width:74ch}
+  ul{max-width:74ch}
+  li{margin:4px 0}
+  b,strong{color:var(--ink)}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;
+    padding:1px 6px;font-size:.88em;color:var(--accentl)}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,256px))}
+  @media(max-width:600px){.g2{grid-template-columns:1fr}}
+  .shot{border:1px solid var(--line);border-radius:8px;display:block;width:100%}
+  .shotcap{color:var(--dim);font-size:.82rem;text-align:center;margin-top:6px}
+
+  .tw{overflow-x:auto;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:480px;font-size:.9rem}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  thead th{color:var(--accentl);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;
+    border-bottom:2px solid var(--line);white-space:nowrap}
+  tbody tr:hover{background:var(--panel)}
+  td.nm{font-weight:600;color:var(--ink);white-space:nowrap}
+
+  .keys{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:start;
+    max-width:74ch}
+  .kb{background:var(--panel2);border:1px solid var(--dim);border-bottom-width:3px;
+    border-radius:6px;padding:3px 10px;font-weight:700;color:var(--accentl);font-size:.85rem;
+    white-space:nowrap;justify-self:start;text-align:center;min-width:44px}
+
+  .tip{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:8px;padding:12px 16px;margin:14px 0;max-width:74ch}
+  .tip b{color:var(--accentl)}
+
+  footer{padding:28px 0 44px;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hrow">
+      <img class="hicon" src="data:image/png;base64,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" alt="Dynamate icon">
+      <div class="htext">
+        <h1>Dynamate</h1>
+        <div class="sub">Clear the coloured pieces by moving others into them.</div>
+        <div class="by">by joyrider3774 · for the Thumby Color</div>
+        <div class="badges">
+          <span class="badge">30 LEVELS</span>
+          <span class="badge">PUZZLE</span>
+          <span class="badge">FEWEST MOVES SAVED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#start">The game</a>
+  <a href="#play">How to play</a>
+  <a href="#controls">Controls</a>
+  <a href="#whatblowsupwhat">What blows up what</a>
+  <a href="#specialpieces">Special pieces</a>
+  <a href="#credits">Credits</a>
+</div></nav>
+
+<main class="wrap">
+<section id="start">
+  <h2>The game</h2>
+  <p class="lede">Dynamate is a puzzle game by Björn Kalzen and Jonas Norberg, first made for
+  the Amiga in 1995: clear every level of its coloured pieces by sending other pieces into them. This is
+  the 128x128 version of the Playdate version, with the original's 30 levels on a field that takes the
+  whole screen.</p>
+  <div class="grid g2">
+    <div><img class="shot" src="data:image/png;base64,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" alt="Dynamate title screen"><div class="shotcap">The title screen</div></div>
+    <div><img class="shot" src="data:image/png;base64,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" alt="Dynamate in game"><div class="shotcap">In game</div></div>
+  </div>
+</section>
+
+<section id="play">
+  <h2>How to play</h2>
+  <p>Pick Play and a level. Move the cursor onto a piece with the d-pad and hold A while pressing a
+  direction to send it that way: a movable piece (a ball on its own) slides until it runs into something,
+  a stuck one (in a grey ring) never moves. B opens the game menu, and A + B shows the rules straight from
+  a level.</p>
+</section>
+
+<section id="controls">
+  <h2>Controls</h2>
+  <div class="keys">
+    <span class="kb">✚</span><span>Move the cursor, pick in the menus</span>
+    <span class="kb">A + ✚</span><span>Move the piece under the cursor</span>
+    <span class="kb">B</span><span>Game menu in a level, back in the menus</span>
+    <span class="kb">A + B</span><span>The rules, straight from a level</span>
+    <span class="kb">A + ◀ + ▼</span><span>Show or hide the debug info (frame rate and memory)</span>
+    <span class="kb">MENU</span><span>Hold it for 3 seconds on its own: Mote's engine menu, with volume, brightness and <b>Return to lobby</b></span>
+  </div>
+  <div class="tip"><b>In the Mote emulator</b> the d-pad is the arrow keys, A is <code>.</code> or <code>K</code>, B is <code>,</code> or <code>J</code>.</div>
+</section>
+
+<section id="whatblowsupwhat">
+  <h2>What blows up what</h2>
+  <ul>
+  <li><b>Green</b> into <b>blue</b>, <b>blue</b> into <b>red</b>, <b>red</b> into <b>green</b></li>
+  <li>Any of them into <b>yellow</b>, and <b>black</b> into anything</li>
+  <li>A piece that blows up another keeps going, so one piece can clear a whole row (the chain effect)</li>
+</ul>
+</section>
+
+<section id="specialpieces">
+  <h2>Special pieces</h2>
+  <ul>
+  <li><b>Teleporters</b> send a sliding piece to their twin</li>
+  <li><b>One-way</b> pieces only let it by in their direction</li>
+  <li><b>Turn</b> pieces turn it left or right, the <b>colour</b> piece changes red to green to blue</li>
+  <li>A <b>skull</b>, leaving the field, a loop for ever or more than 200 moves fail the level</li>
+</ul>
+</section>
+
+<section id="credits">
+  <h2>Credits</h2>
+<ul><li>Dynamate was created by Björn Kalzen and Jonas Norberg, who made the Dynamate engine and the levels - <a href="https://www.audjoo.com/old/software/dynamate/">https://www.audjoo.com/old/software/dynamate/</a></li><li>This 128x128 version, and the Playdate and GP2X versions it comes from, by Willems Davy (joyrider3774)</li><li>The pieces are made from the Gamebuino AKA version&#x27;s, a modified version of the graphics Flavor made for the GP32 version</li><li>The black &amp; white pieces follow the Playdate version&#x27;s</li><li>The font is the classic 5x7 GLCD font of Adafruit_GFX (BSD license)</li></ul>
+</section>
+
+</main>
+<footer><div class="wrap">Dynamate · by joyrider3774 · a Mote engine game for the Thumby Color ·
+<a href="https://github.com/joyrider3774/dynamate_embedded">the original dynamate_embedded</a></div></footer>
+</body>
+</html>

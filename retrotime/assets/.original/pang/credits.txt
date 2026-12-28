@@ -1,0 +1,8 @@
+player : free: Master of the Wind Character Sprites by http://finalbossblues.com/timefantasy/freebies/master-of-the-wind-character-sprites/
+weapon : free: effect parts by pipoya https://pipoya.net/sozai/assets/effects/effect-parts/
+ball: joyrider3774
+grass + tree + clouds + trees background: free : country side platfformer by ansimyz https://ansimuz.itch.io/country-side-platfformer
+
+SFX:
+shoot: payed: Medieval Fantasy SFX Pack by evil mind entertainment: https://www.gamedevmarket.net/asset/medieval-fantasy-sfx-pack-1061/ http://www.evil-mind.com/en/audio/medieval-fantasy-bundle/
+pang: payed: Gamemaster Audio - Pro Sound Collection v1.3 - 16bit: https://www.gamedevmarket.net/asset/pro-sound-collection/ cork_pop_open_bottle_boing_01.wav

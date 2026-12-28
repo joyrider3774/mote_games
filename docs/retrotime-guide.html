@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroTime — Player's Guide</title>
+<style>
+  :root{
+    --bg:#06081a; --panel:#0c1030; --panel2:#131840; --ink:#eef0ff;
+    --dim:#9aa0c8; --accent:#ffd400; --accentl:#fff0a0; --alt:#28acff;
+    --line:#26305c; --grid:#10142e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  img{max-width:100%;image-rendering:pixelated;image-rendering:crisp-edges;}
+  a{color:var(--accentl);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  header.hero{background:
+      radial-gradient(120% 140% at 80% -20%, var(--line) 0%, transparent 55%),
+      linear-gradient(180deg,var(--panel2),var(--bg));
+    border-bottom:2px solid var(--accent);padding:38px 0 30px;}
+  .hrow{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .hicon{width:120px;height:120px;border:2px solid var(--line);border-radius:8px;
+    background:var(--bg);flex:0 0 auto;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  .htext h1{margin:0;font-size:2.6rem;letter-spacing:.06em;color:var(--accent);
+    text-shadow:0 2px 0 rgba(0,0,0,.6);font-weight:800;text-transform:uppercase}
+  .htext .sub{color:var(--ink);font-size:1.15rem;margin-top:2px}
+  .htext .by{color:var(--dim);font-size:.9rem;margin-top:8px;letter-spacing:.04em}
+  .badges{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:var(--panel2);border:1px solid var(--line);color:var(--accentl);
+    font-size:.78rem;padding:4px 10px;border-radius:20px;letter-spacing:.04em}
+
+  nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);opacity:.97;
+    border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:4px;flex-wrap:wrap;padding:8px 20px}
+  nav.toc a{color:var(--dim);font-size:.82rem;padding:5px 10px;border-radius:6px}
+  nav.toc a:hover{color:var(--ink);background:var(--panel);text-decoration:none}
+
+  section{padding:34px 0 8px;border-bottom:1px solid var(--grid)}
+  h2{font-size:1.5rem;color:var(--accentl);margin:0 0 4px;letter-spacing:.03em;
+    display:flex;align-items:baseline;gap:10px}
+  h2::before{content:"\25B8";color:var(--accent);font-size:1rem}
+  .lede{color:var(--dim);margin:0 0 20px;max-width:70ch}
+  h3{color:var(--accent);margin:22px 0 8px;font-size:1.05rem}
+  h4{color:var(--accentl);margin:16px 0 4px;font-size:.95rem}
+  p{max-width:74ch}
+  ul{max-width:74ch}
+  li{margin:4px 0}
+  b,strong{color:var(--ink)}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;
+    padding:1px 6px;font-size:.88em;color:var(--accentl)}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,256px))}
+  @media(max-width:600px){.g2{grid-template-columns:1fr}}
+  .shot{border:1px solid var(--line);border-radius:8px;display:block;width:100%}
+  .shotcap{color:var(--dim);font-size:.82rem;text-align:center;margin-top:6px}
+
+  .tw{overflow-x:auto;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:480px;font-size:.9rem}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  thead th{color:var(--accentl);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;
+    border-bottom:2px solid var(--line);white-space:nowrap}
+  tbody tr:hover{background:var(--panel)}
+  td.nm{font-weight:600;color:var(--ink);white-space:nowrap}
+
+  .keys{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:start;
+    max-width:74ch}
+  .kb{background:var(--panel2);border:1px solid var(--dim);border-bottom-width:3px;
+    border-radius:6px;padding:3px 10px;font-weight:700;color:var(--accentl);font-size:.85rem;
+    white-space:nowrap;justify-self:start;text-align:center;min-width:44px}
+
+  .tip{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:8px;padding:12px 16px;margin:14px 0;max-width:74ch}
+  .tip b{color:var(--accentl)}
+
+  footer{padding:28px 0 44px;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hrow">
+      <img class="hicon" src="data:image/png;base64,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" alt="RetroTime icon">
+      <div class="htext">
+        <h1>RetroTime</h1>
+        <div class="sub">8 retro based games, 3 game modes.</div>
+        <div class="by">by joyrider3774 · for the Thumby Color</div>
+        <div class="badges">
+          <span class="badge">8 GAMES</span>
+          <span class="badge">3 GAME MODES</span>
+          <span class="badge">HIGH SCORES</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#start">The game</a>
+  <a href="#play">How to play</a>
+  <a href="#controls">Controls</a>
+  <a href="#gamemodes">Game modes</a>
+  <a href="#thegames">The games</a>
+  <a href="#credits">Credits</a>
+</div></nav>
+
+<main class="wrap">
+<section id="start">
+  <h2>The game</h2>
+  <p class="lede">RetroTime is a collection of 8 retro based games, each playable in 3 game
+  modes: Invaders, Brick Breaker, Toady, Snakey, Bubble Buster, Block Stacker, Color Invasion and
+  Faster Dave. Every game is laid out again for the 128x128 screen, with the original's pictures made
+  small for it.</p>
+  <div class="grid g2">
+    <div><img class="shot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAEnklEQVR4nO2dMXLbMBBFyUwalb6BXTqdVfoYPoJv4Bo169xAR/AxUipdXDo3cKnSngwzMIQlViuR5l+Q/40LmQRBaP8CJJYLsWkIIYSslTb7//1PodyP02XSkmPKtMm5SmeUZXQs7bGcq99baqH9u0e+aWXJ1/N9cKuucKlMqR7dO1qDN1naY8HeHr1+i78b28Ye4LIHjKek/7k+67M9lp5khD3AZQ+wj9R6GQvvE9XjDeP3Yg9wfBek3wlM5aet4Vw1wrug+u+C5vTNtsJ+MEk7eQ1wPw8o+ebIGaDxXK15/jwV6bnG9EijfdgDCCGEEOwTsdvnd1QLVsvLQ3t0G/r6uIW2Z13c7PYD84Dba1BzVsbL3/JELN1HvoLMyzkRA0MBwFAAMBQADAUAQwHAUAAwFAAMBQBDAcBQADAUYMUCHH791va+7fu/bOMlJ7roqOULsLm/K2lweNtvrrb9n2fzVT8EbcoafJa5+vekKPaGtFtkXUQpIDvTwhdonKvB5v7uaGPi+L0AUYb+Q7or3Rg/xz4kj3IFXoCDsH6PtOnAscKpY0m3Fvc1BB0K1teHiziqRB83nYtDkNH6zdAQlG6Pg1I61itKpEd5AzkEbQrW/7+3YC95DTh5iOcRiRMxMBQADAUAQwHAUAAwFGDpAoSnh5OfJfretFj/11QLbB7Q/XweWUN4eoiVpJ/rAiNA77NdYrLoxXKjxbKpEvqWXqqsZuWoSXwFLIAcIqIJMv/tx5PUUop3p5XIktHQspdkH/Sjvpo5BBh0K/tRCsoQpBwed5UaJqVdcji6Sb5w1jN0dD89y4tlydmuLshrQEi+2wVfUvqpZYulntkuAEeL9F4ft7fXsBUyYa4uD6c38s1uny/Sw9It3e4lOBMGQwHAUAAwFAAMBQDjXYBgC6DWGxP1LsDi72K9zAOmnbXNOZVdvgDheGwxPgao5VFBBQJ0ImZZ6XBfqwASi0fXElyqT4BuKMA5SXgVgncBusSOinFrMfdib0Pr1WOZAlQEBQBDAcBQADAUAIwXAYIty1MWqH1W7GIeEEZkeVZ0x+lXAEs4MwsEpRuVHFM9E9SDfk4FaEQ4czBPtJRjaswE9YBfAaZC5oy6itP5FSCUzTTSi109KnAhQDfklUpKeikIavFuVxcAR7mhGR58c57cUC/zgIylWl/iVID1QAHAUAAwFAAMBQDjRYAwbs27nkLqOWLqYiIWJl3zXtctrAsBUi5Yz64srldiqFlVKNwJELGvZ88MOhjKdhX/qUOA7tR69rSkfZRnNPQEwZDwLA+xmD6N2Z0817p6QHfRevbBHziQSaJZDNXVBcBvNHTB1BENXQ8UAAwFAEMBwFAAMBQADAUAQwHAUAAwFAAMBQBDAcBQADAUoFm7AGGKlIWLMyrgCRNgAULy8H0MHh6t1PdELBzn9ZeeFCrrxfQf787KlH4g2v6WgsU+kszIrJ+ZxpLiYHmRgP5ygrUIEIYGn+xnf/TXW5xVc1aPB8ACdIalo9Lfz3q3g0TvVTPjcQhKkcJYfjHL/iIB+MLVPCuCzEDx/QHMSZmfTwFudh7feU8IaZbMByWaQ7NBnFJOAAAAAElFTkSuQmCC" alt="RetroTime title screen"><div class="shotcap">The title screen</div></div>
+    <div><img class="shot" src="data:image/png;base64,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" alt="RetroTime in game"><div class="shotcap">In game</div></div>
+  </div>
+</section>
+
+<section id="play">
+  <h2>How to play</h2>
+  <p>Pick Start, then a game mode and, except in the Retro Carousel, a game. The d-pad moves,
+  A shoots, jumps, rotates or speeds up depending on the game, and B pauses: the pause menu has every
+  game's help. In Block Stacker Up drops the piece.</p>
+</section>
+
+<section id="controls">
+  <h2>Controls</h2>
+  <div class="keys">
+    <span class="kb">✚</span><span>Move, pick in the menus</span>
+    <span class="kb">A</span><span>Shoot, jump, rotate or speed up, depending on the game; confirm</span>
+    <span class="kb">B</span><span>Pause menu in a game, back in the menus</span>
+    <span class="kb">▲</span><span>Drop a piece in Block Stacker</span>
+    <span class="kb">A + ◀ + ▼</span><span>Show or hide the debug info (frame rate and memory)</span>
+    <span class="kb">MENU</span><span>Hold it for 3 seconds on its own: Mote's engine menu, with volume, brightness and <b>Return to lobby</b></span>
+  </div>
+  <div class="tip"><b>In the Mote emulator</b> the d-pad is the arrow keys, A is <code>.</code> or <code>K</code>, B is <code>,</code> or <code>J</code>.</div>
+</section>
+
+<section id="gamemodes">
+  <h2>Game modes</h2>
+  <ul>
+  <li><b>Retro Carousel</b>: all 8 games for 2 minutes each, one after the other, for the highest total; dying takes points off</li>
+  <li><b>Lives Mode</b>: one game with a few lives, over when there are none left</li>
+  <li><b>Time Attack</b>: one game for 5 minutes; dying takes points off</li>
+</ul>
+</section>
+
+<section id="thegames">
+  <h2>The games</h2>
+  <ul>
+  <li><b>Invaders</b> (Space Invaders): shoot the enemies before they reach your asteroids</li>
+  <li><b>Brick Breaker</b> (Breakout): bounce the ball into the blocks, hold A to move faster</li>
+  <li><b>Toady</b> (Frogger): keep moving up, ride the plants over the water, collect fruit</li>
+  <li><b>Snakey</b> (Snake): eat to grow, a longer snake scores more</li>
+  <li><b>Bubble Buster</b> (Pang): shoot the bubbles, they split into smaller ones</li>
+  <li><b>Block Stacker</b> (Tetris): make full rows; A rotates, Up drops</li>
+  <li><b>Color Invasion</b> (Ram-It): shoot the coloured bars back before they reach the rail</li>
+  <li><b>Faster Dave</b> (Fast Eddie): collect the balls, jump over enemies, 9 balls free the key</li>
+</ul>
+</section>
+
+<section id="credits">
+  <h2>Credits</h2>
+<p>RetroTime was created by Willems Davy (joyrider3774), originally as a competition entry for Fuze 4 on the Nintendo Switch, in collaboration with Wireframe magazine.</p>
+<ul><li>Block Stacker&#x27;s code is heavily inspired by <a href="https://youtu.be/8OK8_tHeCIA">this video</a> of javidx9 (One Lone Coder)</li><li>Snakey is based on an edureka article (by Wajiha Urooj) about making a snake game in python</li><li>Brick Breaker&#x27;s ball and block collision comes from Wireframe magazine issue 11</li><li>Toady&#x27;s water and grass tiles were made by Willems Davy</li><li>All other pictures come from free and paid asset packs, each under its own license, listed in the <a href="https://github.com/joyrider3774/retrotime_embedded#pictures-used">embedded version&#x27;s credits</a></li><li>The font is the classic 5x7 GLCD font of Adafruit_GFX (BSD license)</li></ul>
+</section>
+
+</main>
+<footer><div class="wrap">RetroTime · by joyrider3774 · a Mote engine game for the Thumby Color ·
+<a href="https://github.com/joyrider3774/retrotime_embedded">the original retrotime_embedded</a></div></footer>
+</body>
+</html>

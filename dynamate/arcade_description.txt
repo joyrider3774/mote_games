@@ -1,0 +1,1 @@
+A puzzle game by Bjorn Kalzen and Jonas Norberg: clear the coloured pieces by moving others into them. The original's 30 levels, the fewest moves of each saved.

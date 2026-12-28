@@ -1,0 +1,87 @@
+#ifndef defines_h
+#define defines_h
+
+//the device comes first: the display library and SCREENBUFFER are device settings, see
+//PlatformESPboy.h / PlatformSDL.h
+#include "PlatformDevice.h"
+
+//Frames a second that are drawn. The games' own steps are always LOGIC_RATE a second: everything
+//that moves and every wait counts them, written for 30. A device that can not draw 30 frames a
+//second draws 15 instead, every one of them after two of the games' steps, so the games play the
+//same, only drawn half as often (the Game Boy Advance, see platforms/gba/CMakeLists.txt). It has
+//to divide LOGIC_RATE. A build can set it itself
+#ifndef FRAMERATE
+#define FRAMERATE 30
+#endif
+#define LOGIC_RATE 30
+//the games' steps for every frame drawn
+#define LOGIC_STEPS (LOGIC_RATE / FRAMERATE)
+#if (LOGIC_STEPS * FRAMERATE) != LOGIC_RATE
+#error "FRAMERATE has to divide LOGIC_RATE: 30 or 15"
+#endif
+//1 = every frame waits until 1/FRAMERATE of a second has passed, 0 = a frame starts as soon
+//as the last one is done, to see how fast the game can go. Movement, animation, input
+//repeat and sound all count frames, so without the lock they run faster as well.
+//A build can set it itself
+#ifndef FPSLOCK
+#define FPSLOCK 1
+#endif
+//1 = the debug header (frame rate, free heap and stack) is always shown, A + Left + Down does not
+//hide it. 0 = it starts hidden and A + Left + Down shows and hides it. A build can set it itself
+#ifndef FORCEDEBUG
+#define FORCEDEBUG 0
+#endif
+//1 = the colours of an image are spread over the ones the buffer can hold, so that a shade it
+//has no colour for is a pattern of the two it does instead of the nearer of them. 0 = every
+//colour becomes the nearest one there is, which shows as bands across anything that shades.
+//An 8 bpp buffer is RGB332 and drops 2 bits of red, 3 of green and 3 of blue, and a 1 bpp buffer
+//keeps only black and white, so both have something to spread. A 16 bpp buffer holds every colour
+//of the image as it is and is left alone. A build can set this itself, see DitherSpread in
+//Platform.h
+#ifndef DITHERING
+#define DITHERING 0
+#endif
+
+#define WINDOW_WIDTH 128
+#define WINDOW_HEIGHT 128
+#define HALFWINDOWWIDTH 64
+#define HALFWINDOWHEIGHT 64
+
+//The states Main.cpp switches between: the intro, the title screen and its menus, picking a level
+//and a level being played
+#define GSIntro 0
+#define GSTitleScreen 1
+#define GSLevelSelect 2
+#define GSGame 3
+
+//the playing field: 16 by 16 pieces of 8 pixels, the whole screen
+#define FIELD_SIZE 16
+#define TILE_SIZE 8
+
+//the levels that come with the game
+#define LEVELS 30
+
+//The skins: the colour pictures, and the black & white ones made from the Playdate version's
+#define SKIN_COLOR 0
+#define SKIN_BLACKWHITE 1
+//FORCESKIN: -1 = both skins are in the game and picked in the options, n = only skin n is used. A
+//1 bpp buffer shows two colours, so it takes the black & white skin on its own. The CHGame's 50944
+//bytes of flash, full with the 8 games, keep the colour skin only. A build can set it
+#if !defined(FORCESKIN)
+  #if SCREENBUFFER == 1
+  #define FORCESKIN SKIN_BLACKWHITE
+  #elif defined(PLATFORM_CHGAME)
+  #define FORCESKIN SKIN_COLOR
+  #else
+  #define FORCESKIN -1
+  #endif
+#endif
+//1 when the black & white skin's pictures and drawing are in the build
+#define BLACKWHITE_SKIN (FORCESKIN != SKIN_COLOR)
+
+//frames a d-pad direction is held in the menus before it repeats, and frames between the repeats:
+//0.4 seconds and 0.13 seconds whatever the frame rate
+#define MENU_REPEAT_DELAY ((12 * FRAMERATE) / 30)
+#define MENU_REPEAT_RATE ((4 * FRAMERATE) / 30)
+
+#endif

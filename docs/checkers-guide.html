@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkers — Player's Guide</title>
+<style>
+  :root{
+    --bg:#140c06; --panel:#24150a; --panel2:#331d0e; --ink:#fff4e0;
+    --dim:#c8b48c; --accent:#ffc83c; --accentl:#fff0a0; --alt:#6ec878;
+    --line:#4a3420; --grid:#1a1008;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  img{max-width:100%;image-rendering:pixelated;image-rendering:crisp-edges;}
+  a{color:var(--accentl);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  header.hero{background:
+      radial-gradient(120% 140% at 80% -20%, var(--line) 0%, transparent 55%),
+      linear-gradient(180deg,var(--panel2),var(--bg));
+    border-bottom:2px solid var(--accent);padding:38px 0 30px;}
+  .hrow{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .hicon{width:120px;height:120px;border:2px solid var(--line);border-radius:8px;
+    background:var(--bg);flex:0 0 auto;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  .htext h1{margin:0;font-size:2.6rem;letter-spacing:.06em;color:var(--accent);
+    text-shadow:0 2px 0 rgba(0,0,0,.6);font-weight:800;text-transform:uppercase}
+  .htext .sub{color:var(--ink);font-size:1.15rem;margin-top:2px}
+  .htext .by{color:var(--dim);font-size:.9rem;margin-top:8px;letter-spacing:.04em}
+  .badges{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:var(--panel2);border:1px solid var(--line);color:var(--accentl);
+    font-size:.78rem;padding:4px 10px;border-radius:20px;letter-spacing:.04em}
+
+  nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);opacity:.97;
+    border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:4px;flex-wrap:wrap;padding:8px 20px}
+  nav.toc a{color:var(--dim);font-size:.82rem;padding:5px 10px;border-radius:6px}
+  nav.toc a:hover{color:var(--ink);background:var(--panel);text-decoration:none}
+
+  section{padding:34px 0 8px;border-bottom:1px solid var(--grid)}
+  h2{font-size:1.5rem;color:var(--accentl);margin:0 0 4px;letter-spacing:.03em;
+    display:flex;align-items:baseline;gap:10px}
+  h2::before{content:"\25B8";color:var(--accent);font-size:1rem}
+  .lede{color:var(--dim);margin:0 0 20px;max-width:70ch}
+  h3{color:var(--accent);margin:22px 0 8px;font-size:1.05rem}
+  h4{color:var(--accentl);margin:16px 0 4px;font-size:.95rem}
+  p{max-width:74ch}
+  ul{max-width:74ch}
+  li{margin:4px 0}
+  b,strong{color:var(--ink)}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;
+    padding:1px 6px;font-size:.88em;color:var(--accentl)}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,256px))}
+  @media(max-width:600px){.g2{grid-template-columns:1fr}}
+  .shot{border:1px solid var(--line);border-radius:8px;display:block;width:100%}
+  .shotcap{color:var(--dim);font-size:.82rem;text-align:center;margin-top:6px}
+
+  .tw{overflow-x:auto;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:480px;font-size:.9rem}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  thead th{color:var(--accentl);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;
+    border-bottom:2px solid var(--line);white-space:nowrap}
+  tbody tr:hover{background:var(--panel)}
+  td.nm{font-weight:600;color:var(--ink);white-space:nowrap}
+
+  .keys{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:start;
+    max-width:74ch}
+  .kb{background:var(--panel2);border:1px solid var(--dim);border-bottom-width:3px;
+    border-radius:6px;padding:3px 10px;font-weight:700;color:var(--accentl);font-size:.85rem;
+    white-space:nowrap;justify-self:start;text-align:center;min-width:44px}
+
+  .tip{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:8px;padding:12px 16px;margin:14px 0;max-width:74ch}
+  .tip b{color:var(--accentl)}
+
+  footer{padding:28px 0 44px;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hrow">
+      <img class="hicon" src="data:image/png;base64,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" alt="Checkers icon">
+      <div class="htext">
+        <h1>Checkers</h1>
+        <div class="sub">The classic board game against the computer.</div>
+        <div class="by">by joyrider3774 · for the Thumby Color</div>
+        <div class="badges">
+          <span class="badge">8 RULE VARIANTS</span>
+          <span class="badge">GIVEAWAY</span>
+          <span class="badge">4 DIFFICULTIES</span>
+          <span class="badge">SCORES SAVED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#start">The game</a>
+  <a href="#play">How to play</a>
+  <a href="#controls">Controls</a>
+  <a href="#therules">The rules</a>
+  <a href="#giveaway">Giveaway</a>
+  <a href="#options">Options</a>
+  <a href="#credits">Credits</a>
+</div></nav>
+
+<main class="wrap">
+<section id="start">
+  <h2>The game</h2>
+  <p class="lede">Checkers is the well known board game against the computer, with four
+  difficulties, a jump heuristic, eight variants of the rules and giveaway. This is the 128x128 version of
+  the Playdate version, with the board taking the whole screen.</p>
+  <div class="grid g2">
+    <div><img class="shot" src="data:image/png;base64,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" alt="Checkers title screen"><div class="shotcap">The title screen</div></div>
+    <div><img class="shot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAJl0lEQVR4nO2dTYgjxxXH34g6lECYbpiDGrIwOjgwCz54wSEzkMDqGJ88BkNmSSArYx9sB3aVXGLHR99m92A2PnjHBoM3YMgGAjs5GBxw2D34sDIYdi4LLdiD5rDQOgi6CIIJpSpVl/pL3T160zWreoihP6Sf3rzq7qr6v36tjet/uO46LhSzvTf27nx+5/inYwBgU6a2U0LFgtgoVtmU+U/9/d/uWz7Njg9xHbf/5z7fOZ2FsjXbxxilckFsBwKUUrflvv/H94NxEGsY6sg3hywEgBD4X7HF8iE3PoTvVrEGcFuzs6HF/wSTeaDn0Y/F3XXc7Ve2VfOKVh0MBuEkPDk5iZrH8rPjwxtAxD2AQLRBzMQ5kbTdX+16m17sbKCE7ry24/s+AOhtYPlZ8Wks7J4dqvlbhLmO6216o+ej1L3eJc913Ha7vZRG156/0ADxKCeuOcq2X9kOxoF+8VkIK6GO4+SQLd+Zx6ehAi3+BpNAXfrFQvK61KRNb9PLD653KXqD5efER/YBAMCvJ1O+gV/Z522Q3itQmhwIJa1Jm/qq5afGhzeACjdtpQx1si7T+aZfnSw/Jz4kJ9Di8BdzAtUwfCohZgYJUxOuYBywqRzzWn5+fKIGkPsmcjBKZyY/uXhahCxkU5bVAwsbPUsfIFl+LD5yFMSETfgLCthgMMjaFYwD3/f9oa/PAyw/Kz78DJBBJ3LGGzvko/mwZuEk9H3fu+QtXOtnPbPvc/TJyUm73R4Oh5YPufFJ6QNiF5ys2YA/9MfjseM4YkRFCWVTNno2ih37lu/lxofEBj+px3vSBEI0oz/0m7Spulyxq91uq6+x/GZOfB5+//D0f6fFX2VHpZafbxv7v9u3+n6N+Q9y/NOx1fdZffmPhXmA1ffh3PMfUQNYfb+W/IeciFl9v678hGwAq+9DTfkP3gBW34f68h8yKW/1fagp/xFXQ7PM6vtI8SFW3683/8HPAKvvQ335DzkKsvp+vuHFR/YBVt+HmvIfUSds9f1a8h+yAay+n2+I8bH6/mmt+Y+NsvUBu/RttXrt01dT9fGvP4i6rN5nO7Y+gK6wPgB+hCvvqIOCZyp0E8M18QbG2JOv+GDZ1h9QpPqA1NGxzBxN+fAZgM/ObX0AYNQHiCgz4G2gTxdV76RrI7Y+YGX1Ab3PdsSCypH6rdHICUab/BWysEmb4gUEmr/2y/LXLT9RsT5A2cjhl6n9W739Wz0AGP+MiQlIEZXPtfUH1eoD1OE/2pTRFxvFAm+SRfXK1gfk5A+iM2D0fMS1C8b49XreDKnR101FP746lcOqCnxaVX+/iPyq9QEZCq3+KdVJ2PqApKnRY6OIfq1fr2VY55f4ezcP9Y+IVYGKjVCL81nGaec6rniJtxXX303mxzvhYBLwc02TsFNnANwIeM9dvQ3Egjd2RSMJRbYCP5zp75BrOfr7xeLLI1lGaj7pLWqEh3vkBKoNOhOPf3eCUJY/GAx2XpPj3YL6+wXll64P+PqDQSRFzBzynrspp+fsEDj9YftPf7f1Bzj1AUJsUEMFIUsoHSJ5mNj6A7aq+gAhPER9FJFbRPRlq2jDJFsf0MzOH2w8/P7h7i93obj9eFkt6kqD3t+e/rCtlh+xu6X4zZeaSycfupX13zQ+b4DDLw8L3v/+6L+Pule7lfMHl6+n8598AZXzBwCA6j82nxx+eZiT8tcFZ8bYcDiskD/ovBXm31/feUtu979pluX33u2h+o/NJyX1fezn/3SQ8xNgGp+U0vf1kYxpzxfC9h+JH82E1TVO0UMWxvT9Cvq4mDQU1Mc3fnFcTX/H8x+bn8gHaCpmxDVe38f2H48/f1RBqnYxnxgbru8Dsv+o/LSGm29buNgl9Gdznv+D7T8qfw7TP68LCdMLou9Pkf1H4zdi+r6+rHYZru8Dsv+ofA1MorZVUzuxKoW2DH2/9ucLYfuPyl/sA8Ta7GtUyPjnjdf3sf3H48cnYspiB6w+DCiVP3jyBVcaCt5f73/TrJY/wPMfm09eGH0fkP1H4hPD9P2OgfkJVP7G1taWCIFS7OS3JvoTPtJi7Cz5g5jSsJL8QefnHVT/sfml6wOw9fHX//Jmce/5R17+jVH+l+UT0/RxSNxtl2P3bh6a5n9ZPnZ9AFTj34H7sMzeA364mel/cT4xVn93b+Z1X8Gt+NDCNP8L8slq9fEFTe1s+jsAPLn3OHX75f0rqduN8r8gv2G6/i5MMYuRDfJ/Gf9M9QF4+vuCLYuFgf4X51f5/YAkF1F/J8u/32j/l/FXUR9QR/5ANxP9L8w/a33AyvXxHNMV3dS9FzF/UOX3A85Jf69kBvlfjH/W+gBc/X3Rci64hvpfgF/x9wPOR3+/nDHej5mx/hfhm1sfECzOdZeaaf4X5BtaH/DeXOcpYqb5X4q/YZo+7naX3MIVswef/MMo/8vy+RnQe7eHqo+X4u9dLa3vG+X/CuoDule7avm7/3ynls28v76X4GP7v1r+Ql/Tvdrt3+jr/U//Rv/g9sHRt0fG3l9/nv5j8KOnpz/414MP//phJODNZbz+jf7dv91tt9sxfTxrUkpb2fPVeUckbpdjs8MhnIT8NeuaKvOx/cfjywbwNj3aollPGe1sda68esXM++vPx388vmyA/o3+Aj2hv++9sdfejD/AyBz9vY/sPx6/IXuVNPFI3yIb2Uj9vYvsPyqfvGj6O0H2f9V88oLo72XMKP68PqCA/h4rsTNLf8f2H43fkLOJZU/A8of+6Jl8Tk7l5wupv5RQGW4S/ZOVny+E7T8qX46CDm4fJKEqIv5T//4/7/vDhSdDlPr94bg+Pp+UUUJT/7eyfGz/8fiyAY6+PZKfT4TDf8q3H/37KFJWJ9p8ejat8DY9t+WKV8Ex6BL9fVqOj+0/Hj/KCX/08UcHtw/412gzPdG2135/LecKWEofV2tqSgwZjwAsy8f2H4kf1Qf4Q14n9HjwWIxnxQ/TiAKKWAGpmfq7j+w/Fn9ra0u1leolUodiYmPZ5+Nb/mlufIhp+jisGZ+sm/7eM4xP1k1/N43fME0fXzd+6d8PuOj6u2n8xrrp76bxG+umv4NhfLJu+rtp/Kr1AWXM8nOsan3AhdXfmWH8xrrp72AYv2GaPr5u/IZp+vi68Rum6ePrxidrp7+DYXyr7wurK/9hXH1Ad834NdQHWH5t9QGWD3XVB1h+zfUBll9zfYDlQ431AZYPBtUHWH499QGWX3N9gOVDffUBls9qrw+w/JrrAyzfrb0+wPJrrg+w/HSz9++f1lrf8H/41YEV/xZ0nAAAAABJRU5ErkJggg==" alt="Checkers in game"><div class="shotcap">In game</div></div>
+  </div>
+</section>
+
+<section id="play">
+  <h2>How to play</h2>
+  <p>After Play you pick the variant of the rules with left / right and turn giveaway on or off
+  with up / down, with the variant's rules shown; A plays it. You are white, at the bottom of the board, and
+  move first. Move the cursor with the d-pad and pick one of your pieces with A: the squares it can go to are
+  marked, and A on one of them moves it there. Then the computer thinks and makes its move, which stays marked
+  on the board. B opens the game menu, and A + B shows the rules.</p>
+</section>
+
+<section id="controls">
+  <h2>Controls</h2>
+  <div class="keys">
+    <span class="kb">✚</span><span>Move the cursor, pick in the menus; after Play ◀ ▶ pick the variant, ▲ ▼ giveaway</span>
+    <span class="kb">A</span><span>Pick a piece, then move it to a marked square</span>
+    <span class="kb">B</span><span>Drop the piece, or the game menu; back</span>
+    <span class="kb">A + B</span><span>The rules, straight from a game</span>
+    <span class="kb">A + ◀ + ▼</span><span>Show or hide the debug info (frame rate and memory)</span>
+    <span class="kb">MENU</span><span>Hold it for 3 seconds on its own: Mote's engine menu, with volume, brightness and <b>Return to lobby</b></span>
+  </div>
+  <div class="tip"><b>In the Mote emulator</b> the d-pad is the arrow keys, A is <code>.</code> or <code>K</code>, B is <code>,</code> or <code>J</code>.</div>
+</section>
+
+<section id="therules">
+  <h2>The rules</h2>
+  <ul>
+  <li>You <b>must take</b> a piece whenever you can, and take again with the same piece while it can</li>
+  <li>Men move one square diagonally forward; a man reaching the far row is crowned a <b>king</b></li>
+  <li>Take all the other side's pieces, or leave it <b>no move</b>, to win; one piece each that can not take is a <b>draw</b>,
+  and so is a long while without a take or a man moved</li>
+</ul>
+<p>The variants differ in whether men take backwards, whether kings <b>fly</b> (move and take any distance
+  along a diagonal), which take has to be made, and what happens to a man reaching the far row while taking:</p>
+<ul>
+  <li><b>English draughts / American checkers</b>: only kings take backwards, kings move one square, any take; a man crowned while taking stops</li>
+  <li><b>Russian</b>: men take backwards, kings fly, any take; a man crowned while taking goes on as a king</li>
+  <li><b>Brazilian</b> (international rules on 8x8): men take backwards, kings fly, the take with the most pieces is compulsory; a man is only crowned if his move ends on the far row</li>
+  <li><b>Pool checkers</b>: men take backwards, kings fly, any take; a man is only crowned if his move ends on the far row</li>
+  <li><b>Spanish</b>: kings fly, the take with the most pieces, then the most kings is compulsory</li>
+  <li><b>Czech</b>: kings fly, and when a king can take, a king has to</li>
+  <li><b>Thai</b>: 8 men each on 2 rows, a king taking lands right behind the piece, and taken pieces go at once</li>
+  <li><b>German</b> (Dame): kings fly, but a king taking lands right behind the piece</li>
+</ul>
+<p>A flying king that can take again from some of the squares behind a piece has to land on one of them.
+  The rules pages in the game have every variant in full.</p>
+</section>
+
+<section id="giveaway">
+  <h2>Giveaway</h2>
+  <ul>
+  <li>Giveaway (poddavki, antidraughts) can be turned on for any variant, after Play or in Options</li>
+  <li>The same moves, but whoever loses all their pieces, or has <b>no move</b> left, <b>wins</b></li>
+  <li>Taking stays compulsory, so the trick is making the other side take; the computer plays to lose its pieces</li>
+</ul>
+</section>
+
+<section id="options">
+  <h2>Options</h2>
+  <ul>
+  <li><b>CPU</b>: the difficulty, <b>Very Easy</b> to <b>Very Hard</b>: the computer looks 1 to 4 turns ahead after its own,
+  deepening a turn at a time within its time limit, and past that follows the takes there are to make</li>
+  <li><b>Jump Heur.</b> (the jump heuristic, on at first): how the computer weighs a position. It always counts the pieces and
+  kings each side has, how far the men got and where the kings stand; with the jump heuristic on it also counts every
+  piece of each side that can take (3 points each) or, when none can, every piece that can move (1 point each). So it
+  steers towards positions where it has takes and moves to make and you have few; off, it goes by the pieces alone and
+  plays a plainer game</li>
+  <li><b>Sound</b> on or off, and the <b>Skin</b>: the colour pictures or black &amp; white ones</li>
+  <li><b>Rules</b> and <b>Giveaway</b>: the same as picked after Play, remembered</li>
+  <li><b>Reset Scores</b>: the games won, lost and drawn at every difficulty are saved, this clears them</li>
+</ul>
+</section>
+
+<section id="credits">
+  <h2>Credits</h2>
+<ul><li>Checkers for 128x128 screens, and the Playdate and GP2X versions it comes from, by Willems Davy (joyrider3774)</li><li>The pictures are the Playdate version&#x27;s, made by Willems Davy using Gimp</li><li>The sounds are tones made for this version</li><li>The font is the classic 5x7 GLCD font of Adafruit_GFX (BSD license)</li></ul>
+</section>
+
+</main>
+<footer><div class="wrap">Checkers · by joyrider3774 · a Mote engine game for the Thumby Color ·
+<a href="https://github.com/joyrider3774/checkers_embedded">the original checkers_embedded</a></div></footer>
+</body>
+</html>

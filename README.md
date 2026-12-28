@@ -37,6 +37,30 @@ Pick up blocks and stack them to climb your way to the exit door. 25 levels in 2
 - Video: [blockdude/video/blockdude.mp4](blockdude/video/blockdude.mp4)
 - Original: [blockdude_embedded](https://github.com/joyrider3774/blockdude_embedded)
 
+### Checkers
+
+The classic board game against the computer: eight variants of the rules (English, Russian, Brazilian, Pool, Spanish, Czech, Thai and German draughts), giveaway on top of any of them, four difficulties, a jump heuristic (the computer also weighs which pieces can take or move), and the games won, lost and drawn at every difficulty saved.
+
+<img src="docs/img/gallery/checkers-1.png" alt="Checkers title screen" width="256"> <img src="docs/img/gallery/checkers-2.png" alt="Checkers in game" width="256">
+
+- Folder: [checkers](checkers)
+- README: [checkers/README.md](checkers/README.md)
+- Guide: [docs/checkers-guide.html](docs/checkers-guide.html)
+- Video: [checkers/video/checkers.mp4](checkers/video/checkers.mp4)
+- Original: [checkers_embedded](https://github.com/joyrider3774/checkers_embedded)
+
+### Dynamate
+
+A puzzle game by Björn Kalzen and Jonas Norberg: clear the coloured pieces by moving others into them. The original's 30 levels, the fewest moves of each saved.
+
+<img src="docs/img/gallery/dynamate-1.png" alt="Dynamate title screen" width="256"> <img src="docs/img/gallery/dynamate-2.png" alt="Dynamate in game" width="256">
+
+- Folder: [dynamate](dynamate)
+- README: [dynamate/README.md](dynamate/README.md)
+- Guide: [docs/dynamate-guide.html](docs/dynamate-guide.html)
+- Video: [dynamate/video/dynamate.mp4](dynamate/video/dynamate.mp4)
+- Original: [dynamate_embedded](https://github.com/joyrider3774/dynamate_embedded)
+
 ### Formula1
 
 A Game & Watch style LCD racer: steer left and right to dodge the oncoming cars for as long as you can, with a saved high score.
@@ -84,6 +108,18 @@ A remake of Game Boy puzzler Daedalian Opus: move, rotate and flip the pieces to
 - Guide: [docs/puzzleland-guide.html](docs/puzzleland-guide.html)
 - Video: [puzzleland/video/puzzleland.mp4](puzzleland/video/puzzleland.mp4)
 - Original: [puzzleland_embedded](https://github.com/joyrider3774/puzzleland_embedded)
+
+### RetroTime
+
+8 retro based games in 3 game modes: Invaders, Brick Breaker, Toady, Snakey, Bubble Buster, Block Stacker, Color Invasion and Faster Dave, each with its own high scores.
+
+<img src="docs/img/gallery/retrotime-1.png" alt="RetroTime title screen" width="256"> <img src="docs/img/gallery/retrotime-2.png" alt="RetroTime in game" width="256">
+
+- Folder: [retrotime](retrotime)
+- README: [retrotime/README.md](retrotime/README.md)
+- Guide: [docs/retrotime-guide.html](docs/retrotime-guide.html)
+- Video: [retrotime/video/retrotime.mp4](retrotime/video/retrotime.mp4)
+- Original: [retrotime_embedded](https://github.com/joyrider3774/retrotime_embedded)
 
 ### Rubido
 

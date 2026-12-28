@@ -1,0 +1,6 @@
+bullet + player + enemies + explosion + asteroid: free: Patreon's Top Down Collection by ansimuz https://ansimuz.itch.io/patreons-top-down-collection
+background + planets + stars : free : Space Background by ansimuz  https://ansimuz.itch.io/space-background
+
+SFX:
+enemydeath + playerdeath (explosion): payed: Game Music Stingers And UI SFX Pack 2 by wowsound https://www.gamedevmarket.net/asset/game-music-stingers-and-ui-sfx-pack-2/ https://wowsound.com/
+Enemy shoot + player shoot : payed: (retro_laser_gun_shoot_37 modified tempo) : Pro Sound Collection by gamemasteraudio https://www.gamedevmarket.net/asset/pro-sound-collection/ https://www.gamemasteraudio.com/
